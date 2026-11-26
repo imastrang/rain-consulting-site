@@ -6,6 +6,7 @@
   <meta name="description" content="Program and project management consulting — clear owners, defined milestones, and delivery that actually sticks." />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,800;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <a href="#main" class="visually-hidden-focusable">Skip to content</a>
@@ -28,14 +29,19 @@
           <li role="none"><a role="menuitem" href="footwear-apparel.html">Footwear &amp; Apparel</a></li>
         </ul>
       </li>
-      <li><a class="menu-link" href="index.html#how-we-work">How We Work</a></li>
+      <li class="menu-dropdown">
+        <a class="menu-link" href="index.html#how-we-work">How We Work</a>
+        <button class="menu-caret" aria-expanded="false" aria-controls="hww-menu" aria-label="Toggle How We Work menu"><span class="caret" aria-hidden="true">▾</span></button>
+        <ul id="hww-menu" class="dropdown" role="menu">
+          <li role="none"><a role="menuitem" href="success-stories.html">Success Stories</a></li>
+        </ul>
+      </li>
       <li class="menu-dropdown">
         <a class="menu-link" href="our-mission.html">Who We Are</a>
         <button class="menu-caret" aria-expanded="false" aria-controls="about-menu" aria-label="Toggle Who We Are menu"><span class="caret" aria-hidden="true">▾</span></button>
         <ul id="about-menu" class="dropdown" role="menu">
           <li role="none"><a role="menuitem" href="meet-the-team.html">Meet the Team</a></li>
           <li role="none"><a role="menuitem" href="our-mission.html#our-mission">Our Mission</a></li>
-          <li role="none"><a role="menuitem" href="success-stories.html">Success Stories</a></li>
         </ul>
       </li>
       <li class="nav-cta"><a class="btn btn--primary btn--sm" href="index.html#contact">Contact Us</a></li>
@@ -45,7 +51,7 @@
 <main id="main">
 
   <section class="page-hero" aria-label="Project Management">
-    <div class="page-hero__bg" style="background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80');"></div>
+    <div class="page-hero__bg" style="background-image: url('assets/photos/photo-1519681393784-d120267933ba.jpg');"></div>
     <div class="page-hero__overlay"></div>
     <div class="page-hero__content container">
       <p class="eyebrow" style="color: var(--fern);">What We Do</p>
@@ -58,7 +64,7 @@
     <div class="container">
       <div class="split">
         <div class="media-wrap">
-          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80" alt="Business planning session" loading="lazy" />
+          <img src="assets/photos/photo-1542744173-8e7e53415bb0.jpg" alt="Business planning session" loading="lazy" />
         </div>
         <div>
           <p class="eyebrow">Our Approach</p>
@@ -87,7 +93,7 @@
     <div class="container">
       <div class="split split--reverse">
         <div class="media-wrap">
-          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80" alt="Pacific Northwest" loading="lazy" />
+          <img src="assets/photos/photo-1441974231531-c6227db76b6e.jpg" alt="Pacific Northwest" loading="lazy" />
         </div>
         <div>
           <p class="eyebrow">Delivery</p>
@@ -149,7 +155,8 @@
         <ul>
           <li><a href="meet-the-team.html">Meet the Team</a></li>
           <li><a href="our-mission.html#our-mission">Our Mission</a></li>
-          <li><a class="menu-link" href="index.html#how-we-work">How We Work</a></li>
+          <li><a href="index.html#how-we-work">How We Work</a></li>
+          <li><a href="success-stories.html">Success Stories</a></li>
         </ul>
       </div>
       <div class="footer-col">

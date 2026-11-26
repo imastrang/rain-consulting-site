@@ -6,6 +6,7 @@
   <meta name="description" content="rAIn Consulting exists to help leaders cut through complexity — honest data, clear plans, and delivery that sticks." />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,800;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
 
@@ -30,14 +31,19 @@
           <li role="none"><a role="menuitem" href="footwear-apparel.html">Footwear &amp; Apparel</a></li>
         </ul>
       </li>
-      <li><a class="menu-link" href="index.html#how-we-work">How We Work</a></li>
+      <li class="menu-dropdown">
+        <a class="menu-link" href="index.html#how-we-work">How We Work</a>
+        <button class="menu-caret" aria-expanded="false" aria-controls="hww-menu" aria-label="Toggle How We Work menu"><span class="caret" aria-hidden="true">▾</span></button>
+        <ul id="hww-menu" class="dropdown" role="menu">
+          <li role="none"><a role="menuitem" href="success-stories.html">Success Stories</a></li>
+        </ul>
+      </li>
       <li class="menu-dropdown">
         <a class="menu-link" href="our-mission.html">Who We Are</a>
         <button class="menu-caret" aria-expanded="false" aria-controls="about-menu" aria-label="Toggle Who We Are menu"><span class="caret" aria-hidden="true">▾</span></button>
         <ul id="about-menu" class="dropdown" role="menu">
           <li role="none"><a role="menuitem" href="meet-the-team.html">Meet the Team</a></li>
           <li role="none"><a role="menuitem" href="our-mission.html#our-mission" aria-current="page">Our Mission</a></li>
-          <li role="none"><a role="menuitem" href="success-stories.html">Success Stories</a></li>
         </ul>
       </li>
       <li class="nav-cta"><a class="btn btn--primary btn--sm" href="index.html#contact">Contact Us</a></li>
@@ -49,7 +55,7 @@
 
   <!-- Page Hero -->
   <section class="page-hero" aria-label="Our Mission">
-    <div class="page-hero__bg" style="background-image: url('https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1600&q=80');"></div>
+    <div class="page-hero__bg" style="background-image: url('assets/photos/photo-1526772662000-3f88f10405ff.jpg');"></div>
     <div class="page-hero__overlay"></div>
     <div class="page-hero__content container">
       <p class="eyebrow" style="color: var(--fern);">About rAIn</p>
@@ -71,7 +77,7 @@
     <div class="container">
       <div class="split">
         <div class="media-wrap">
-          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80" alt="Modern collaborative workspace" loading="lazy" />
+          <img src="assets/photos/photo-1497366754035-f200968a6e72.jpg" alt="Modern collaborative workspace" loading="lazy" />
         </div>
         <div>
           <p class="eyebrow">The Company</p>
@@ -101,7 +107,7 @@
     <div class="container">
       <div class="split split--reverse">
         <div class="media-wrap">
-          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80" alt="Pacific Northwest landscape" loading="lazy" />
+          <img src="assets/photos/photo-1464822759023-fed622ff2c3b.jpg" alt="Pacific Northwest landscape" loading="lazy" />
         </div>
         <div>
           <p class="eyebrow">Our Background</p>
@@ -147,7 +153,8 @@
         <ul>
           <li><a href="meet-the-team.html">Meet the Team</a></li>
           <li><a href="our-mission.html#our-mission">Our Mission</a></li>
-          <li><a class="menu-link" href="index.html#how-we-work">How We Work</a></li>
+          <li><a href="index.html#how-we-work">How We Work</a></li>
+          <li><a href="success-stories.html">Success Stories</a></li>
         </ul>
       </div>
       <div class="footer-col">

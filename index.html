@@ -10,7 +10,7 @@
   <meta property="og:description" content="A Pacific Northwest consulting firm helping leaders turn strategy into outcomes with honest data, clear plans, and steady delivery." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rainconsultingpdx.com/" />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1476820865390-c52aeebb9891?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:image" content="https://rainconsultingpdx.com/assets/photos/photo-1476820865390-c52aeebb9891.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="rAIn Consulting — Strategy, Operations &amp; Delivery" />
   <meta name="twitter:description" content="A Pacific Northwest consulting firm helping leaders turn strategy into outcomes." />
@@ -36,6 +36,7 @@
     "sameAs": []
   }
   </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <a href="#main" class="visually-hidden-focusable">Skip to content</a>
@@ -62,14 +63,19 @@
           <li role="none"><a role="menuitem" href="footwear-apparel.html">Footwear &amp; Apparel</a></li>
         </ul>
       </li>
-      <li><a class="menu-link" href="#how-we-work">How We Work</a></li>
+      <li class="menu-dropdown">
+        <a class="menu-link" href="#how-we-work">How We Work</a>
+        <button class="menu-caret" aria-expanded="false" aria-controls="hww-menu" aria-label="Toggle How We Work menu"><span class="caret" aria-hidden="true">▾</span></button>
+        <ul id="hww-menu" class="dropdown" role="menu">
+          <li role="none"><a role="menuitem" href="success-stories.html">Success Stories</a></li>
+        </ul>
+      </li>
       <li class="menu-dropdown">
         <a class="menu-link" href="our-mission.html">Who We Are</a>
         <button class="menu-caret" aria-expanded="false" aria-controls="about-menu" aria-label="Toggle Who We Are menu"><span class="caret" aria-hidden="true">▾</span></button>
         <ul id="about-menu" class="dropdown" role="menu">
           <li role="none"><a role="menuitem" href="meet-the-team.html">Meet the Team</a></li>
           <li role="none"><a role="menuitem" href="our-mission.html#our-mission">Our Mission</a></li>
-          <li role="none"><a role="menuitem" href="success-stories.html">Success Stories</a></li>
         </ul>
       </li>
       <li class="nav-cta">
@@ -83,7 +89,7 @@
 
 <!-- HERO -->
 <section class="hero snap-section" aria-label="Introduction">
-  <div class="hero__bg" style="background-image:url('https://images.unsplash.com/photo-1476820865390-c52aeebb9891?auto=format&fit=crop&w=1800&q=80');"></div>
+  <div class="hero__bg" style="background-image:url('assets/photos/photo-1476820865390-c52aeebb9891.jpg');"></div>
   <div class="hero__overlay"></div>
   <div class="hero__content container">
     <div class="hero__copy">
@@ -228,7 +234,7 @@
   <div class="container">
     <div class="split">
       <div class="media-wrap">
-        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80" alt="Team collaborating" loading="lazy" />
+        <img src="assets/photos/photo-1521737604893-d14cc237f11d.jpg" alt="Team collaborating" loading="lazy" />
       </div>
       <div>
         <p class="eyebrow">Who We Are</p>
@@ -304,7 +310,7 @@
 
       <form class="contact-form" action="https://formsubmit.co/rainconsultingpdx@gmail.com" method="POST" id="contact-form">
         <input type="hidden" name="_subject" value="New inquiry — rAIn Consulting">
-        <input type="hidden" name="_next" value="https://imastrang.github.io/rain-consulting-site/index.html?sent=1">
+        <input type="hidden" name="_next" value="https://rainconsultingpdx.com/?sent=1">
         <input type="hidden" name="_captcha" value="false">
         <input type="text" name="_honey" style="display:none" aria-hidden="true">
 
@@ -374,7 +380,8 @@
         <ul>
           <li><a href="meet-the-team.html">Meet the Team</a></li>
           <li><a href="our-mission.html#our-mission">Our Mission</a></li>
-          <li><a class="menu-link" href="#how-we-work">How We Work</a></li>
+          <li><a href="#how-we-work">How We Work</a></li>
+          <li><a href="success-stories.html">Success Stories</a></li>
         </ul>
       </div>
       <div class="footer-col">

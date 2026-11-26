@@ -7,7 +7,7 @@
   <meta property="og:title" content="Success Stories &mdash; rAIn Consulting" />
   <meta property="og:description" content="Real results from real engagements across supply chain, technology, footwear and apparel, and strategy &amp; operations." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:image" content="https://rainconsultingpdx.com/assets/photos/photo-1501854140801-50d01698950b.jpg" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,800;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
@@ -29,6 +29,7 @@
     }
   }
   </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <a href="#main" class="visually-hidden-focusable">Skip to content</a>
@@ -51,14 +52,19 @@
           <li role="none"><a role="menuitem" href="footwear-apparel.html">Footwear &amp; Apparel</a></li>
         </ul>
       </li>
-      <li><a class="menu-link" href="index.html#how-we-work">How We Work</a></li>
+      <li class="menu-dropdown">
+        <a class="menu-link" href="index.html#how-we-work">How We Work</a>
+        <button class="menu-caret" aria-expanded="false" aria-controls="hww-menu" aria-label="Toggle How We Work menu"><span class="caret" aria-hidden="true">▾</span></button>
+        <ul id="hww-menu" class="dropdown" role="menu">
+          <li role="none"><a role="menuitem" href="success-stories.html">Success Stories</a></li>
+        </ul>
+      </li>
       <li class="menu-dropdown">
         <a class="menu-link" href="our-mission.html">Who We Are</a>
         <button class="menu-caret" aria-expanded="false" aria-controls="about-menu" aria-label="Toggle Who We Are menu"><span class="caret" aria-hidden="true">▾</span></button>
         <ul id="about-menu" class="dropdown" role="menu">
           <li role="none"><a role="menuitem" href="meet-the-team.html">Meet the Team</a></li>
           <li role="none"><a role="menuitem" href="our-mission.html#our-mission">Our Mission</a></li>
-          <li role="none"><a role="menuitem" href="success-stories.html">Success Stories</a></li>
         </ul>
       </li>
       <li class="nav-cta"><a class="btn btn--primary btn--sm" href="index.html#contact">Contact Us</a></li>
@@ -67,7 +73,7 @@
 <main id="main">
 
   <section class="page-hero" aria-label="Success Stories">
-    <div class="page-hero__bg" style="background-image: url('https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1600&q=80');"></div>
+    <div class="page-hero__bg" style="background-image: url('assets/photos/photo-1501854140801-50d01698950b.jpg');"></div>
     <div class="page-hero__overlay"></div>
     <div class="page-hero__content container">
       <p class="eyebrow" style="color: var(--fern);">Our Work</p>
@@ -79,7 +85,7 @@
   <section class="section">
     <div class="container">
       <div class="stories-filter" role="group" aria-label="Filter by category">
-        <button class="filter-btn active" data-filter="all">All (15)</button>
+        <button class="filter-btn active" data-filter="all">All (23)</button>
         <button class="filter-btn" data-filter="supply-chain">Supply Chain</button>
         <button class="filter-btn" data-filter="technology">Technology</button>
         <button class="filter-btn" data-filter="footwear-apparel">Footwear &amp; Apparel</button>
@@ -197,6 +203,70 @@
         <p class="story-card__client">Global footwear brand</p>
         <p class="story-card__summary">Reengineered cost teardown sessions for design, development, and costing teams — standardizing tools and workflows to improve meeting efficiency and cross-functional collaboration.</p>
         <a class="story-card__link" href="story-cost-teardown.html">Read story &rarr;</a>
+      </article>
+      <article class="story-card" data-category="technology">
+        <p class="story-card__cat story-card__cat--technology">Technology</p>
+        <h3>PLM Supplier Onboarding: Tracking Lifted to 98%</h3>
+        <p class="story-card__client">Global athletic brand</p>
+        <p class="story-card__summary">Designed and implemented a tracking system for PLM supplier onboarding, bringing visibility from near zero to 98% completion and creating the operating model for subsequent rollout phases.</p>
+        <div class="story-card__stat">98% tracking completion</div>
+        <a class="story-card__link" href="story-plm-supplier-onboarding.html">Read story &rarr;</a>
+      </article>
+      <article class="story-card" data-category="technology">
+        <p class="story-card__cat story-card__cat--technology">Technology</p>
+        <h3>SAP Team Capacity Planning: From Over-Allocated to 80%</h3>
+        <p class="story-card__client">Global athletic brand</p>
+        <p class="story-card__summary">Built a capacity planning tool for an overloaded SAP engineering team, made the case for two additional hires, and stabilized the team at a healthy 80% utilization rate.</p>
+        <div class="story-card__stat">Stabilized at 80% utilization</div>
+        <a class="story-card__link" href="story-sap-resource-planning.html">Read story &rarr;</a>
+      </article>
+      <article class="story-card" data-category="supply-chain">
+        <p class="story-card__cat story-card__cat--supply-chain">Supply Chain</p>
+        <h3>Container Prioritization: Status Changes Dropped from 3.5 to Under 1</h3>
+        <p class="story-card__client">Global sportswear brand</p>
+        <p class="story-card__summary">Designed a container prioritization framework that eliminated reactive status churn — cutting average status changes per container from 3.5 to under 1 and reducing downstream disruption.</p>
+        <div class="story-card__stat">3.5 &rarr; &lt;1 status changes per container</div>
+        <a class="story-card__link" href="story-container-prioritization.html">Read story &rarr;</a>
+      </article>
+      <article class="story-card" data-category="technology">
+        <p class="story-card__cat story-card__cat--technology">Technology</p>
+        <h3>SAP Feature Demo Process: Success Rate from 60% to 90%</h3>
+        <p class="story-card__client">Global athletic brand</p>
+        <p class="story-card__summary">Redesigned the SAP feature demo process — adding readiness criteria, dry runs, and clear ownership — lifting the stakeholder demo success rate from 60% to 90%.</p>
+        <div class="story-card__stat">60% &rarr; 90% demo success rate</div>
+        <a class="story-card__link" href="story-sap-demo-process.html">Read story &rarr;</a>
+      </article>
+      <article class="story-card" data-category="technology">
+        <p class="story-card__cat story-card__cat--technology">Technology</p>
+        <h3>PLM UAT Process Redesign: Cycle Time Cut from 4 Weeks to Under 2</h3>
+        <p class="story-card__client">Global athletic brand</p>
+        <p class="story-card__summary">Streamlined UAT entry criteria, defect workflows, and team coordination for a major PLM program — cutting the testing cycle from four weeks to under two without sacrificing quality.</p>
+        <div class="story-card__stat">4 weeks &rarr; &lt;2 weeks UAT</div>
+        <a class="story-card__link" href="story-plm-uat-process.html">Read story &rarr;</a>
+      </article>
+      <article class="story-card" data-category="supply-chain">
+        <p class="story-card__cat story-card__cat--supply-chain">Supply Chain</p>
+        <h3>Demand Signal Health: Accuracy from 60% to 85%</h3>
+        <p class="story-card__client">Global sportswear brand</p>
+        <p class="story-card__summary">Led a demand signal health initiative — root-causing accuracy problems across data, process, and systems — lifting planning accuracy from 60% to 85% and reducing manual planner overrides.</p>
+        <div class="story-card__stat">60% &rarr; 85% demand accuracy</div>
+        <a class="story-card__link" href="story-demand-signal-health.html">Read story &rarr;</a>
+      </article>
+      <article class="story-card" data-category="strategy-operations">
+        <p class="story-card__cat story-card__cat--strategy-operations">Strategy &amp; Operations</p>
+        <h3>Logistics Workflow Documentation: 20% to 95% Coverage</h3>
+        <p class="story-card__client">Leading outdoor apparel brand</p>
+        <p class="story-card__summary">Led a structured effort to extract, formalize, and standardize logistics process knowledge — taking workflow documentation from 20% to 95% coverage and building a governance model to keep it current.</p>
+        <div class="story-card__stat">20% &rarr; 95% documented</div>
+        <a class="story-card__link" href="story-logistics-workflow-documentation.html">Read story &rarr;</a>
+      </article>
+      <article class="story-card" data-category="strategy-operations">
+        <p class="story-card__cat story-card__cat--strategy-operations">Strategy &amp; Operations</p>
+        <h3>USA vs. Offshore Cost Analysis: 3 Months of Lead Time Recovered</h3>
+        <p class="story-card__client">Major athletic brand</p>
+        <p class="story-card__summary">Built a comprehensive total-cost model comparing domestic vs. offshore manufacturing, surfacing a three-month lead time advantage that materially shifted the organization's sourcing decision.</p>
+        <div class="story-card__stat">3 months lead time advantage identified</div>
+        <a class="story-card__link" href="story-cost-analysis-usa-offshore.html">Read story &rarr;</a>
       </article>
       </div>
     </div>

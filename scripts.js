@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Map top-level menu links to the pages that should activate them
   const navSections = {
     'what-we-do': ['ai.html', 'supply-chain.html', 'project-management.html', 'strategy-operations.html', 'technology.html', 'footwear-apparel.html', 'people-change.html'],
-    'how-we-work': ['success-stories.html', 'story-sap-ibp.html', 'story-plm-costing.html', 'story-factory-operations.html', 'story-domestic-supply-chain.html', 'story-otif-improvement.html', 'story-supply-chain-digitization.html', 'story-samples-digitization.html', 'story-logistics-ap.html', 'story-carrier-renegotiation.html', 'story-cost-teardown.html', 'story-lead-time-reengineering.html', 'story-cost-transparency.html', 'story-supply-chain-optimization.html', 'story-footwear-innovation.html', 'story-robotic-manufacturing.html'],
+    'how-we-work': ['success-stories.html', 'story-sap-ibp.html', 'story-plm-costing.html', 'story-factory-operations.html', 'story-domestic-supply-chain.html', 'story-otif-improvement.html', 'story-supply-chain-digitization.html', 'story-samples-digitization.html', 'story-logistics-ap.html', 'story-carrier-renegotiation.html', 'story-cost-teardown.html', 'story-lead-time-reengineering.html', 'story-cost-transparency.html', 'story-supply-chain-optimization.html', 'story-footwear-innovation.html', 'story-robotic-manufacturing.html', 'story-plm-supplier-onboarding.html', 'story-sap-resource-planning.html', 'story-container-prioritization.html', 'story-sap-demo-process.html', 'story-plm-uat-process.html', 'story-demand-signal-health.html', 'story-logistics-workflow-documentation.html', 'story-cost-analysis-usa-offshore.html'],
     'who-we-are': ['our-mission.html', 'meet-the-team.html']
   };
 
@@ -185,6 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sectionMap = [
       { id: 'services',    test: h => h.includes('#services') },
       { id: 'how-we-work', test: h => h.includes('#how-we-work') },
+      { id: 'about',       test: h => h === 'our-mission.html' },
     ];
 
     const sectionObserver = new IntersectionObserver(entries => {
@@ -232,3 +233,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 });
+
+// Contact form: return to whatever address the site is served from
+(function () {
+  var next = document.querySelector('#contact-form input[name="_next"]');
+  if (next && /^https?:/.test(location.protocol)) {
+    next.value = location.origin + location.pathname + '?sent=1#contact';
+  }
+})();
