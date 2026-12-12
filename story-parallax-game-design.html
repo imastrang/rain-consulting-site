@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PARALLAX: Designing a Game the Way I Run Programs &mdash; rAIn Consulting</title>
-  <meta name="description" content="A top down action roguelike set in Portland in 2026, built around an Era Shift mechanic. Built spec first, data driven, and tested before every commit." />
-  <meta property="og:title" content="PARALLAX: Designing a Game the Way I Run Programs" />
-  <meta property="og:description" content="A top down action roguelike set in Portland in 2026, built around an Era Shift mechanic. Built spec first, data driven, and tested before every commit." />
+  <title>PARALLAX: Telling a Portland Story as a Game &mdash; rAIn Consulting</title>
+  <meta name="description" content="Some ideas land better when people can play them. PARALLAX puts my city on screen and lets one button change the era around you, made without a studio." />
+  <meta property="og:title" content="PARALLAX: Telling a Portland Story as a Game" />
+  <meta property="og:description" content="Some ideas land better when people can play them. PARALLAX puts my city on screen and lets one button change the era around you, made without a studio." />
   <meta property="og:type" content="article" />
   <meta property="og:image" content="https://rainconsultingpdx.com/assets/photos/photo-1516912481808-3406841bd33c.jpg" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,800;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,8 +14,8 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "PARALLAX: Designing a Game the Way I Run Programs",
-    "description": "A top down action roguelike set in Portland in 2026, built around an Era Shift mechanic. Built spec first, data driven, and tested before every commit.",
+    "headline": "PARALLAX: Telling a Portland Story as a Game",
+    "description": "Some ideas land better when people can play them. PARALLAX puts my city on screen and lets one button change the era around you, made without a studio.",
     "publisher": {
       "@type": "Organization",
       "name": "rAIn Consulting",
@@ -70,13 +70,13 @@
     </ul></nav>
 </header>
 <main id="main">
-  <section class="page-hero" aria-label="PARALLAX: Designing a Game the Way I Run Programs">
+  <section class="page-hero" aria-label="PARALLAX: Telling a Portland Story as a Game">
     <div class="page-hero__bg" style="background-image: url('assets/photos/photo-1516912481808-3406841bd33c.jpg');"></div>
     <div class="page-hero__overlay"></div>
     <div class="page-hero__content container">
       <p class="eyebrow" style="color: var(--fern);">AI &amp; Builds</p>
-      <h1>PARALLAX: Designing a Game the Way I Run Programs</h1>
-      <p class="lead">Personal project · Designer and producer · Since Oct 2026</p>
+      <h1>PARALLAX: Telling a Portland Story as a Game</h1>
+      <p class="lead">Personal project · Creator and director · Since Oct 2026</p>
     </div>
   </section>
 
@@ -88,39 +88,33 @@
     <div class="container--narrow">
       <div class="story-meta-bar">
         <div class="story-meta-item"><strong>Client</strong>Personal project</div>
-        <div class="story-meta-item"><strong>Role</strong>Designer and producer</div>
+        <div class="story-meta-item"><strong>Role</strong>Creator and director</div>
         <div class="story-meta-item"><strong>Duration</strong>Oct 2026 to present</div>
         <div class="story-meta-item"><strong>Category</strong>AI &amp; Builds</div>
       </div>
 
-      <div class="story-headline-stat"><span>Rule one</span><strong>No code for any component until its spec is approved</strong></div>
+      <div class="story-headline-stat"><span>Goal</span><strong>Launch on Steam, with web playtests along the way</strong></div>
 
       <div class="story-body">
-        <h2>The Idea</h2>
-        <p>PARALLAX is a top down action roguelike set in Portland in 2026. One button, the Era Shift, changes the period around you while the streets stay the same. The game is about systems: how policies, incentives and institutions shape a city, and what changes when you see the same mechanism in two eras.</p>
-        <p>It is built in Godot 4.7 with GDScript, at 640 by 360 pixels with integer scaling. The plan is a Steam launch on Windows and Mac, with web builds for playtests.</p>
+        <h2>Why a Game</h2>
+        <p>I think a lot about Portland: how the city works, who it works for, and how it got here. I could write about that. But an essay asks people to agree with you. A game lets them find it for themselves. So I decided to tell the story as something you play.</p>
 
-        <h2>The Problem</h2>
-        <p>Games fail the same way programs fail: scope grows, content gets hard coded, and nobody can say what done looks like. Building with AI makes that worse, because code appears faster than decisions do. I needed the discipline I use on enterprise programs, applied to a game.</p>
+        <h2>The Story</h2>
+        <p>PARALLAX is a top down action roguelike set in Portland in 2026. You move through streets that feel familiar. Then you press one button, the Era Shift, and the period around you changes while the streets stay exactly where they are. Same corners, same bridges, a different time. The idea lives in that contrast. Nobody has to explain it to you. You feel it the moment the world flips.</p>
+        <p>That single mechanic carries the whole message. It is a way of saying that places are shaped by choices, and that the choices of one era echo in another, without a single line of lecture.</p>
 
-        <h2>How I Run It</h2>
+        <h2>Making It Without a Studio</h2>
+        <p>I am not a game developer. Ten years ago an idea like this would have stayed a notebook sketch, because making it meant hiring artists, programmers and a sound designer. With AI, my role changed from someone who needs a studio to someone who directs one.</p>
         <ul>
-          <li><strong>Spec before code.</strong> Every component gets a written spec in the repo from a shared template. No code is written until I mark that spec Approved.</li>
-          <li><strong>Content is data.</strong> Every item, enemy and line of text lives in JSON, never in scripts. Each record carries an id and an evidence tag: documented, composite, fiction or research. Research never loads into the game.</li>
-          <li><strong>Sources on screen.</strong> Any text that names a real person, organization or claim links to an archive record with its source.</li>
-          <li><strong>Tests on every commit.</strong> Each system gets unit tests in GUT, run headless before anything is committed.</li>
-          <li><strong>One component per session.</strong> Small commits, one thing at a time, so AI generated code stays reviewable.</li>
-          <li><strong>Built for any player.</strong> Every input is a named action with both a keyboard and a controller binding, and touch stays possible.</li>
+          <li>I own the vision, the story, the feel and every decision about what goes in.</li>
+          <li>AI helps turn those decisions into art for each era, game systems and content.</li>
+          <li>I run it the way I run client programs: every piece is written up and approved before it gets made, so the game stays true to the idea instead of drifting wherever the tools want to go.</li>
         </ul>
 
-        <h2>Content Rules</h2>
-        <p>Some decisions are binding, written down before any art exists. The player character’s identity is never shown or stated. Enemies satirize systems and behaviors, never groups of people. Residents, unhoused people, workers and protesters are never enemies.</p>
-        <blockquote>The AI writes code against an approved spec. It never decides what the game is.</blockquote>
-
-        <h2>Where It Stands</h2>
-        <p>The project skeleton is in place: Godot 4.7 on the Compatibility renderer so web export works, the GUT test framework, a data loader, the item data file and the first specs. The master design document defines the direction. Next comes the Era Shift system, spec first.</p>
+        <h2>Where It Is Going</h2>
+        <p>The target is a launch on Steam for Windows and Mac, with web builds so people can play test versions along the way. The real goal is bigger than one release: proof that someone with a point of view and no studio can now ship an experience that makes people think.</p>
       </div>
-      <nav class="story-next" aria-label="More stories"><a href="story-soleos-dlm.html"><small>&larr; Previous</small><span>Soleos DLM: the whole design lifecycle in one system</span></a><a href="story-ai-website-rebuild.html"><small>Next &rarr;</small><span>Taking this website from AI draft to live site</span></a></nav>
+      <nav class="story-next" aria-label="More stories"><a href="story-soleos-dlm.html"><small>&larr; Previous</small><span>Soleos DLM: building the tool I always needed</span></a><a href="story-ai-website-rebuild.html"><small>Next &rarr;</small><span>rainconsultingpdx.com: a storefront without an agency</span></a></nav>
     </div>
   </section>
 
