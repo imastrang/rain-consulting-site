@@ -1265,3 +1265,25 @@ html.menu-locked { overflow: hidden; }
   .hero__copy { max-width: none !important; padding-right: 24px; padding-left: 24px !important; }
   .hero__actions .btn { width: 100%; max-width: none; }
 }
+
+/* ── Mobile menu: full width highlights, flat submenus ── */
+@media (max-width: 960px) {
+  .menu > li.menu-dropdown { position: relative; display: block; }
+  .menu > li.menu-dropdown > .menu-link { display: flex; align-items: center; width: 100%; min-height: 48px; padding-right: 56px; }
+  .menu > li.menu-dropdown > .menu-caret { position: absolute; top: 0; right: 0; width: 52px; height: 48px; z-index: 1; background: none; }
+  .menu > li.menu-dropdown > .dropdown {
+    position: static; width: 100%; margin: 2px 0 6px; padding: 0;
+    background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0;
+  }
+  .menu > li.menu-dropdown > .dropdown li a {
+    display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0 1rem 0 1.75rem;
+    font-size: .95rem; border-radius: 6px; background: none;
+  }
+  .menu-link:hover, .menu-link:focus-visible,
+  .menu > li.menu-dropdown > .dropdown li a:hover, .menu > li.menu-dropdown > .dropdown li a:focus-visible { background: var(--brand-soft); }
+}
+/* Desktop: tighter dropdown box */
+@media (min-width: 961px) {
+  .dropdown { padding: .3rem 0; }
+  .dropdown li a { padding: .45rem .9rem; margin: 0 4px; }
+}
