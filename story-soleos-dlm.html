@@ -93,7 +93,7 @@
         <div class="story-meta-item"><strong>Category</strong>AI &amp; Builds</div>
       </div>
 
-      <div class="story-headline-stat"><span>Slide FOB</span><strong>$19.01 → $9.27 after the construction aware costing rebuild</strong></div>
+      <div class="story-headline-stat"><span>Result</span><strong>Costing that follows how each shoe is actually built, across seven constructions</strong></div>
 
       <div class="story-body">
         <h2>The Problem</h2>
@@ -111,22 +111,19 @@
         <p>The app is built in Next.js and TypeScript, and I build it with AI as my engineering partner.</p>
 
         <h2>The Audit</h2>
-        <p>In November 2026 I red teamed the costing engine the way I would review a factory quote at Clarks. It looked plausible and it was wrong in the ways that matter.</p>
-        <table>
-          <thead><tr><th>Finding</th><th>Before</th><th>After</th></tr></thead>
-          <tbody>
-            <tr><td>Every shoe was costed as a laced, strobel lasted sneaker. A foam slide was quoted with laces and a strobel board.</td><td class="num">$19.01 FOB</td><td class="num">$9.27 FOB</td></tr>
-            <tr><td>Material use scaled with panel count without limit. A 24 part boot consumed over 30 sq ft of leather.</td><td class="num">$201.86 FOB</td><td class="num">$76.91 FOB</td></tr>
-            <tr><td>Factory profit was set at 20%. Tier 1 OEMs quote programmes at 8 to 12%.</td><td class="num">20%</td><td class="num">10%</td></tr>
-            <tr><td>Labor was a flat amount per pair, identical for a slide and a welted boot.</td><td class="num">Flat</td><td class="num">Minutes × rate</td></tr>
-          </tbody>
-        </table>
-        <p>The fix was to make costing follow construction. The engine now resolves one of seven constructions from the category, style, last and bill of materials, then adds only the components that construction uses. Labor is standard allowed minutes times an hourly rate: 60 minutes for a cemented athletic shoe, 125 for a welted boot, plus time for extra panels. A cost line now reads like a real one: 62 standard minutes at Vietnam $2.85/hr, cemented.</p>
+        <p>In November 2026 I red teamed the costing engine the way I would review a factory quote at Clarks. It looked plausible and it was wrong in the ways that matter to a cost engineer.</p>
+        <ul>
+          <li><strong>One construction for everything.</strong> Every shoe was costed as a laced, strobel lasted sneaker, so a slide or a boot picked up components it would never use.</li>
+          <li><strong>Material use without limits.</strong> Upper material scaled with panel count and never stopped, so complex uppers consumed far more material than any real pattern would.</li>
+          <li><strong>Labor that ignored the build.</strong> Labor was a flat amount per pair, the same for a slide as for a welted boot.</li>
+          <li><strong>Factory margin out of line.</strong> Factory profit sat well above what Tier 1 footwear factories actually quote.</li>
+        </ul>
+        <p>The fix was to make costing follow construction. The engine now identifies one of seven constructions from the category, style, last and bill of materials, then adds only the components that construction uses. Labor is calculated as standard minutes times an hourly rate, with time for more complex uppers. Material use has realistic limits, and factory margin reflects real quotes.</p>
         <blockquote>The AI made the engine fast to build. Knowing which numbers were fiction took years on factory floors.</blockquote>
 
         <h2>The Results</h2>
         <ul>
-          <li>Costs a factory cost engineer would recognize, across seven constructions instead of one.</li>
+          <li>Costing logic a factory cost engineer would recognize, across seven constructions instead of one.</li>
           <li>A self test with 31 checks over costing, colourways, taxonomy and sliders, run before changes ship.</li>
           <li>Design, materials and costing working as one loop for a single user, the core of the Soleos pitch.</li>
         </ul>
