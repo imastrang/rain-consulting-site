@@ -251,15 +251,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 })();
 
-// hero experiments: #hero-proof or #hero-quiet (default shows the practice index)
+// hero experiments: #hero-index, #hero-proof or #hero-quiet (default shows selected results)
 (function () {
   var hero = document.querySelector('.hero');
   if (!hero) return;
   function apply() {
-    var v = (location.hash.match(/^#hero-(proof|quiet)$/) || [])[1]
+    var v = (location.hash.match(/^#hero-(open|glass)$/) || [])[1]
          || new URLSearchParams(location.search).get('hero');
-    hero.classList.remove('hero--proof', 'hero--quiet');
-    if (v === 'proof' || v === 'quiet') hero.classList.add('hero--' + v);
+    hero.classList.remove('hero--open', 'hero--glass');
+    if (v === 'open' || v === 'glass') hero.classList.add('hero--' + v);
   }
   apply();
   window.addEventListener('hashchange', apply);
