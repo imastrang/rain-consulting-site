@@ -1040,6 +1040,8 @@ html.menu-locked { overflow: hidden; }
 .lab-band__head h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
 .lab-band__head p { margin: 0; color: var(--ink-soft); font-size: .92rem; }
 .lab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.lab-grid > .lab-card:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+.lab-grid > .lab-card:first-child:nth-last-child(odd) h3, .lab-grid > .lab-card:first-child:nth-last-child(odd) p { max-width: 640px; }
 .lab-card {
   position: relative; overflow: hidden; display: flex; flex-direction: column;
   min-height: 340px; padding: 24px; border-radius: 16px; color: #fff;
