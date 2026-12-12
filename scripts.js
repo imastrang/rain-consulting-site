@@ -70,11 +70,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!caret) return;
 
     // Desktop: hover on the whole li
+    let closeTimer = null;
     dd.addEventListener('mouseenter', () => {
-      if (window.innerWidth > 960) openDropdown(dd, caret);
+      if (window.innerWidth <= 960) return;
+      clearTimeout(closeTimer);
+      dropdowns.forEach(other => { if (other !== dd) { other.classList.remove('open'); const oc = other.querySelector('.menu-caret'); if (oc) oc.setAttribute('aria-expanded', 'false'); } });
+      openDropdown(dd, caret);
     });
     dd.addEventListener('mouseleave', () => {
-      if (window.innerWidth > 960) closeDropdown(dd, caret);
+      if (window.innerWidth <= 960) return;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => closeDropdown(dd, caret), 180);
     });
 
     // Mobile: tapping the label opens the submenu instead of leaving the page
