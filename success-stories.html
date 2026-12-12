@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Success Stories &mdash; rAIn Consulting | Portland, Oregon</title>
-  <meta name="description" content="Real results from real engagements. Explore how rAIn Consulting has helped organizations transform supply chains, deliver technology, drive change, and improve operations." />
+  <meta name="description" content="Client programs in supply chain, cost, PLM and manufacturing, plus AI builds: Soleos DLM, the PARALLAX game and this website. Real numbers from each." />
   <meta property="og:title" content="Success Stories &mdash; rAIn Consulting" />
   <meta property="og:description" content="Real results from real engagements across supply chain, technology, footwear and apparel, and strategy &amp; operations." />
   <meta property="og:type" content="website" />
@@ -78,196 +78,236 @@
     <div class="page-hero__content container">
       <p class="eyebrow" style="color: var(--fern);">Our Work</p>
       <h1>Success Stories</h1>
-      <p class="lead">Real engagements. Honest results. Here&rsquo;s what we&rsquo;ve delivered.</p>
+      <p class="lead">Client programs and AI builds, with the numbers that came out of each.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="stories-filter" role="group" aria-label="Filter by category">
-        <button class="filter-btn active" data-filter="all">All (23)</button>
-        <button class="filter-btn" data-filter="supply-chain">Supply Chain</button>
-        <button class="filter-btn" data-filter="technology">Technology</button>
-        <button class="filter-btn" data-filter="footwear-apparel">Footwear &amp; Apparel</button>
-        <button class="filter-btn" data-filter="strategy-operations">Strategy &amp; Operations</button>
+            <div class="stories-filter" role="group" aria-label="Filter by category">
+        <button class="filter-btn active" data-filter="all">All <span class="count">26</span></button>
+        <button class="filter-btn cat-scp" data-filter="scp"><span class="dot"></span>Supply Chain &amp; Planning <span class="count">9</span></button>
+        <button class="filter-btn cat-cost" data-filter="cost"><span class="dot"></span>Cost &amp; Sourcing <span class="count">4</span></button>
+        <button class="filter-btn cat-sys" data-filter="sys"><span class="dot"></span>Systems &amp; PLM <span class="count">7</span></button>
+        <button class="filter-btn cat-mfg" data-filter="mfg"><span class="dot"></span>Manufacturing &amp; Product <span class="count">3</span></button>
+        <button class="filter-btn cat-ai" data-filter="ai"><span class="dot"></span>AI &amp; Builds <span class="count">3</span></button>
       </div>
 
+      <div class="stories-wrap" id="stories-wrap">
+      <div class="lab-band">
+        <div class="lab-band__head">
+          <h2>From the lab</h2>
+          <p>Things I am building with AI, written up the same way as client work.</p>
+        </div>
+        <div class="lab-grid">
+        <article class="lab-card cat-ai" data-category="ai">
+          <div class="lab-card__img" style="background-image:url('assets/photos/photo-1460925895917-afdab827c52f.jpg')"></div>
+          <p class="lab-card__cat">Soleos, founder project</p>
+          <h3>Soleos DLM: costing footwear the way a factory would</h3>
+          <p>An AI design platform for footwear, from first idea to bill of materials and factory cost. A cost engineer’s audit rebuilt the costing engine around how shoes are really made.</p>
+          <span class="lab-card__stat">Slide FOB $19.01 → $9.27</span>
+          <a href="story-soleos-dlm.html" aria-label="Read: Soleos DLM: Costing Footwear the Way a Factory Would"></a>
+        </article>
+        <article class="lab-card cat-ai" data-category="ai">
+          <div class="lab-card__img" style="background-image:url('assets/photos/photo-1516912481808-3406841bd33c.jpg')"></div>
+          <p class="lab-card__cat">Personal project</p>
+          <h3>PARALLAX: designing a game the way I run programs</h3>
+          <p>A top down action roguelike set in Portland in 2026, with Berlin in 1936 one Era Shift away. Built spec first, data driven, and tested before every commit.</p>
+          <span class="lab-card__stat">Spec approved before every component</span>
+          <a href="story-parallax-game-design.html" aria-label="Read: PARALLAX: Designing a Game the Way I Run Programs"></a>
+        </article>
+        <article class="lab-card cat-ai" data-category="ai">
+          <div class="lab-card__img" style="background-image:url('assets/photos/photo-1633356122102-3fe601e05bd2.jpg')"></div>
+          <p class="lab-card__cat">rAIn Consulting</p>
+          <h3>Taking this website from AI draft to live site</h3>
+          <p>AI built the first draft of this site fast. Getting it live took verification: a deploy that had failed since May, hotlinked photos, phone layouts and a sitemap missing eight pages.</p>
+          <span class="lab-card__stat">Photos 17 MB → 9 MB, every page tested</span>
+          <a href="story-ai-website-rebuild.html" aria-label="Read: Taking This Website From AI Draft to Live Site"></a>
+        </article>
+        </div>
+      </div>
+
+      <div class="stories-subhead">
+        <h2>Client engagements</h2>
+        <p>23 programs across planning, cost, systems and manufacturing.</p>
+      </div>
       <div class="stories-grid" id="stories-grid">
-      <article class="story-card" data-category="supply-chain">
-        <p class="story-card__cat story-card__cat--supply-chain">Supply Chain</p>
+      <article class="story-card cat-scp" data-category="scp">
+        <p class="story-card__cat">Supply Chain &amp; Planning</p>
         <h3>SAP IBP Rollout for a Global Sportswear Brand</h3>
         <p class="story-card__client">Global sportswear leader</p>
         <p class="story-card__summary">End-to-end program management of an SAP Integrated Business Planning rollout, integrating demand planning and supply chain systems across a large, cross-functional organization.</p>
         <div class="story-card__stat">7-month delivery, on time</div>
-      <a class="story-card__link" href="story-sap-ibp.html">Read story &rarr;</a>
+        <a class="story-card__link" href="story-sap-ibp.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="technology">
-        <p class="story-card__cat story-card__cat--technology">Technology</p>
+      <article class="story-card cat-sys" data-category="sys">
+        <p class="story-card__cat">Systems &amp; PLM</p>
         <h3>PLM Costing Upgrade for a Global Sportswear Brand</h3>
         <p class="story-card__client">Global sportswear leader</p>
         <p class="story-card__summary">Program-managed a Centric PLM upgrade for the costing function, aligning Bill of Labor and Bill of Materials data and coordinating UATs across 9 suppliers and 200+ users.</p>
         <div class="story-card__stat">9 suppliers, 200+ users</div>
-      <a class="story-card__link" href="story-plm-costing.html">Read story &rarr;</a>
+        <a class="story-card__link" href="story-plm-costing.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="technology">
-        <p class="story-card__cat story-card__cat--technology">Technology</p>
+      <article class="story-card cat-sys" data-category="sys">
+        <p class="story-card__cat">Systems &amp; PLM</p>
         <h3>Logistics &amp; AP Software Integration for a Global Malt Producer</h3>
         <p class="story-card__client">Global malt producer</p>
         <p class="story-card__summary">Managed integration of a new logistics platform with the accounts payable function, redesigning workflows and developing a data strategy to automate cross-system data flow.</p>
         <a class="story-card__link" href="story-logistics-ap.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="supply-chain">
-        <p class="story-card__cat story-card__cat--supply-chain">Supply Chain</p>
+      <article class="story-card cat-scp" data-category="scp">
+        <p class="story-card__cat">Supply Chain &amp; Planning</p>
         <h3>Supply Chain Digitization Roadmap for an Outdoor Apparel Brand</h3>
         <p class="story-card__client">Leading outdoor apparel brand</p>
         <p class="story-card__summary">Conducted logistics workshops, root cause analysis, and vendor evaluations to help leadership build a credible roadmap for supply chain digitization.</p>
         <a class="story-card__link" href="story-supply-chain-digitization.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="supply-chain">
-        <p class="story-card__cat story-card__cat--supply-chain">Supply Chain</p>
+      <article class="story-card cat-scp" data-category="scp">
+        <p class="story-card__cat">Supply Chain &amp; Planning</p>
         <h3>Six-Workstream Supply Chain Optimization for a Global Sportswear Brand</h3>
         <p class="story-card__client">Global sportswear brand</p>
         <p class="story-card__summary">Managed six concurrent supply chain workstreams to reduce excess inventory, improve on-time availability, and upgrade reporting — including change management for 50 team members.</p>
         <a class="story-card__link" href="story-supply-chain-optimization.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="footwear-apparel">
-        <p class="story-card__cat story-card__cat--footwear-apparel">Footwear &amp; Apparel</p>
+      <article class="story-card cat-mfg" data-category="mfg">
+        <p class="story-card__cat">Manufacturing &amp; Product</p>
         <h3>Factory Operations Turnaround for a Domestic Footwear Manufacturer</h3>
         <p class="story-card__client">Domestic footwear manufacturer</p>
         <p class="story-card__summary">Served as Interim General Manager through a complex production line transition — coordinating with Asian factory partners, managing procurement, and scaling the workforce.</p>
         <a class="story-card__link" href="story-factory-operations.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="footwear-apparel">
-        <p class="story-card__cat story-card__cat--footwear-apparel">Footwear &amp; Apparel</p>
+      <article class="story-card cat-mfg" data-category="mfg">
+        <p class="story-card__cat">Manufacturing &amp; Product</p>
         <h3>Advanced Materials and Manufacturing Innovation for a Major Athletic Brand</h3>
         <p class="story-card__client">Major athletic brand</p>
         <p class="story-card__summary">Managed R&amp;D partnerships with leading material and equipment providers to develop proprietary foam materials and footwear innovations for running and basketball.</p>
         <a class="story-card__link" href="story-footwear-innovation.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="technology">
-        <p class="story-card__cat story-card__cat--technology">Technology</p>
+      <article class="story-card cat-mfg" data-category="mfg">
+        <p class="story-card__cat">Manufacturing &amp; Product</p>
         <h3>Deploying a Robotic Footwear Assembly Line for a Major Athletic Brand</h3>
         <p class="story-card__client">Major athletic brand</p>
         <p class="story-card__summary">Led development and deployment of a robotic manufacturing line for footwear cementing, replacing 20 hand operators with 3 equipment operators and implementing two cementing technologies.</p>
         <div class="story-card__stat">20 operators &rarr; 3</div>
-      <a class="story-card__link" href="story-robotic-manufacturing.html">Read story &rarr;</a>
+        <a class="story-card__link" href="story-robotic-manufacturing.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="supply-chain">
-        <p class="story-card__cat story-card__cat--supply-chain">Supply Chain</p>
+      <article class="story-card cat-scp" data-category="scp">
+        <p class="story-card__cat">Supply Chain &amp; Planning</p>
         <h3>Domestic Footwear Supply Chain Development and DOD Partnership</h3>
         <p class="story-card__client">Major athletic brand</p>
         <p class="story-card__summary">Built a North American footwear supply chain from the ground up, transferred advanced manufacturing capabilities to domestic factory partners, and supported a DOD Made in USA initiative.</p>
         <a class="story-card__link" href="story-domestic-supply-chain.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="supply-chain">
-        <p class="story-card__cat story-card__cat--supply-chain">Supply Chain</p>
+      <article class="story-card cat-scp" data-category="scp">
+        <p class="story-card__cat">Supply Chain &amp; Planning</p>
         <h3>OTIF Transformation: 20% to 80% Wholesale Delivery in Eight Months</h3>
         <p class="story-card__client">Global footwear brand</p>
         <p class="story-card__summary">Led a cross-functional OTIF improvement program spanning sourcing, supply planning, logistics, distribution, and customer service — a transformative improvement in eight months.</p>
         <div class="story-card__stat">0&ndash;20% &rarr; 70&ndash;80% OTIF</div>
-      <a class="story-card__link" href="story-otif-improvement.html">Read story &rarr;</a>
+        <a class="story-card__link" href="story-otif-improvement.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="technology">
-        <p class="story-card__cat story-card__cat--technology">Technology</p>
+      <article class="story-card cat-sys" data-category="sys">
+        <p class="story-card__cat">Systems &amp; PLM</p>
         <h3>Sample Process Digitization: 58% Reduction, $1.6M Saved</h3>
         <p class="story-card__client">Global footwear brand</p>
         <p class="story-card__summary">Reengineered an offline sample procurement process into a systematic digital system using process mapping and data analytics — cutting seasonal sample quantities by 58%.</p>
         <div class="story-card__stat">$1.6M annual savings</div>
-      <a class="story-card__link" href="story-samples-digitization.html">Read story &rarr;</a>
+        <a class="story-card__link" href="story-samples-digitization.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="strategy-operations">
-        <p class="story-card__cat story-card__cat--strategy-operations">Strategy &amp; Operations</p>
+      <article class="story-card cat-cost" data-category="cost">
+        <p class="story-card__cat">Cost &amp; Sourcing</p>
         <h3>Carrier Rate Renegotiation for Small Wholesale Shipments</h3>
         <p class="story-card__client">Global footwear brand</p>
         <p class="story-card__summary">Led a structured renegotiation of UPS and FedEx rates on small wholesale shipments — analyzing shipping data and achieving meaningful cost reductions that improved account economics.</p>
         <a class="story-card__link" href="story-carrier-renegotiation.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="supply-chain">
-        <p class="story-card__cat story-card__cat--supply-chain">Supply Chain</p>
+      <article class="story-card cat-scp" data-category="scp">
+        <p class="story-card__cat">Supply Chain &amp; Planning</p>
         <h3>Lead Time Reengineering: Aligning Product Launch Across Functions</h3>
         <p class="story-card__client">Global footwear brand</p>
         <p class="story-card__summary">Re-engineered the First Delivery Date (FDD) process to align product launch timing across product development, supply planning, logistics, and marketing — then trained all teams on the new approach.</p>
         <a class="story-card__link" href="story-lead-time-reengineering.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="strategy-operations">
-        <p class="story-card__cat story-card__cat--strategy-operations">Strategy &amp; Operations</p>
+      <article class="story-card cat-cost" data-category="cost">
+        <p class="story-card__cat">Cost &amp; Sourcing</p>
         <h3>Cost Transparency Initiative: 2% Materials Reduction, $800K+ Saved</h3>
         <p class="story-card__client">Global footwear brand</p>
         <p class="story-card__summary">Led a cross-factory cost transparency project on low-margin products — identifying materials usage variances, implementing targeted reductions, and realizing $800K+ in annual savings.</p>
         <div class="story-card__stat">$800K+ annual savings</div>
-      <a class="story-card__link" href="story-cost-transparency.html">Read story &rarr;</a>
+        <a class="story-card__link" href="story-cost-transparency.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="strategy-operations">
-        <p class="story-card__cat story-card__cat--strategy-operations">Strategy &amp; Operations</p>
+      <article class="story-card cat-cost" data-category="cost">
+        <p class="story-card__cat">Cost &amp; Sourcing</p>
         <h3>Cost Teardown Process Reengineering and Cross-Functional Alignment</h3>
         <p class="story-card__client">Global footwear brand</p>
         <p class="story-card__summary">Reengineered cost teardown sessions for design, development, and costing teams — standardizing tools and workflows to improve meeting efficiency and cross-functional collaboration.</p>
         <a class="story-card__link" href="story-cost-teardown.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="technology">
-        <p class="story-card__cat story-card__cat--technology">Technology</p>
+      <article class="story-card cat-sys" data-category="sys">
+        <p class="story-card__cat">Systems &amp; PLM</p>
         <h3>PLM Supplier Onboarding: Tracking Lifted to 98%</h3>
         <p class="story-card__client">Global athletic brand</p>
         <p class="story-card__summary">Designed and implemented a tracking system for PLM supplier onboarding, bringing visibility from near zero to 98% completion and creating the operating model for subsequent rollout phases.</p>
         <div class="story-card__stat">98% tracking completion</div>
         <a class="story-card__link" href="story-plm-supplier-onboarding.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="technology">
-        <p class="story-card__cat story-card__cat--technology">Technology</p>
+      <article class="story-card cat-sys" data-category="sys">
+        <p class="story-card__cat">Systems &amp; PLM</p>
         <h3>SAP Team Capacity Planning: From Over-Allocated to 80%</h3>
         <p class="story-card__client">Global athletic brand</p>
         <p class="story-card__summary">Built a capacity planning tool for an overloaded SAP engineering team, made the case for two additional hires, and stabilized the team at a healthy 80% utilization rate.</p>
         <div class="story-card__stat">Stabilized at 80% utilization</div>
         <a class="story-card__link" href="story-sap-resource-planning.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="supply-chain">
-        <p class="story-card__cat story-card__cat--supply-chain">Supply Chain</p>
+      <article class="story-card cat-scp" data-category="scp">
+        <p class="story-card__cat">Supply Chain &amp; Planning</p>
         <h3>Container Prioritization: Status Changes Dropped from 3.5 to Under 1</h3>
         <p class="story-card__client">Global sportswear brand</p>
         <p class="story-card__summary">Designed a container prioritization framework that eliminated reactive status churn — cutting average status changes per container from 3.5 to under 1 and reducing downstream disruption.</p>
         <div class="story-card__stat">3.5 &rarr; &lt;1 status changes per container</div>
         <a class="story-card__link" href="story-container-prioritization.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="technology">
-        <p class="story-card__cat story-card__cat--technology">Technology</p>
+      <article class="story-card cat-sys" data-category="sys">
+        <p class="story-card__cat">Systems &amp; PLM</p>
         <h3>SAP Feature Demo Process: Success Rate from 60% to 90%</h3>
         <p class="story-card__client">Global athletic brand</p>
         <p class="story-card__summary">Redesigned the SAP feature demo process — adding readiness criteria, dry runs, and clear ownership — lifting the stakeholder demo success rate from 60% to 90%.</p>
         <div class="story-card__stat">60% &rarr; 90% demo success rate</div>
         <a class="story-card__link" href="story-sap-demo-process.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="technology">
-        <p class="story-card__cat story-card__cat--technology">Technology</p>
+      <article class="story-card cat-sys" data-category="sys">
+        <p class="story-card__cat">Systems &amp; PLM</p>
         <h3>PLM UAT Process Redesign: Cycle Time Cut from 4 Weeks to Under 2</h3>
         <p class="story-card__client">Global athletic brand</p>
         <p class="story-card__summary">Streamlined UAT entry criteria, defect workflows, and team coordination for a major PLM program — cutting the testing cycle from four weeks to under two without sacrificing quality.</p>
         <div class="story-card__stat">4 weeks &rarr; &lt;2 weeks UAT</div>
         <a class="story-card__link" href="story-plm-uat-process.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="supply-chain">
-        <p class="story-card__cat story-card__cat--supply-chain">Supply Chain</p>
+      <article class="story-card cat-scp" data-category="scp">
+        <p class="story-card__cat">Supply Chain &amp; Planning</p>
         <h3>Demand Signal Health: Accuracy from 60% to 85%</h3>
         <p class="story-card__client">Global sportswear brand</p>
         <p class="story-card__summary">Led a demand signal health initiative — root-causing accuracy problems across data, process, and systems — lifting planning accuracy from 60% to 85% and reducing manual planner overrides.</p>
         <div class="story-card__stat">60% &rarr; 85% demand accuracy</div>
         <a class="story-card__link" href="story-demand-signal-health.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="strategy-operations">
-        <p class="story-card__cat story-card__cat--strategy-operations">Strategy &amp; Operations</p>
+      <article class="story-card cat-scp" data-category="scp">
+        <p class="story-card__cat">Supply Chain &amp; Planning</p>
         <h3>Logistics Workflow Documentation: 20% to 95% Coverage</h3>
         <p class="story-card__client">Leading outdoor apparel brand</p>
         <p class="story-card__summary">Led a structured effort to extract, formalize, and standardize logistics process knowledge — taking workflow documentation from 20% to 95% coverage and building a governance model to keep it current.</p>
         <div class="story-card__stat">20% &rarr; 95% documented</div>
         <a class="story-card__link" href="story-logistics-workflow-documentation.html">Read story &rarr;</a>
       </article>
-      <article class="story-card" data-category="strategy-operations">
-        <p class="story-card__cat story-card__cat--strategy-operations">Strategy &amp; Operations</p>
+      <article class="story-card cat-cost" data-category="cost">
+        <p class="story-card__cat">Cost &amp; Sourcing</p>
         <h3>USA vs. Offshore Cost Analysis: 3 Months of Lead Time Recovered</h3>
         <p class="story-card__client">Major athletic brand</p>
         <p class="story-card__summary">Built a comprehensive total-cost model comparing domestic vs. offshore manufacturing, surfacing a three-month lead time advantage that materially shifted the organization's sourcing decision.</p>
         <div class="story-card__stat">3 months lead time advantage identified</div>
         <a class="story-card__link" href="story-cost-analysis-usa-offshore.html">Read story &rarr;</a>
       </article>
+      </div>
       </div>
     </div>
   </section>
@@ -329,21 +369,25 @@
 <script>
   (function() {
     var btns = document.querySelectorAll('.filter-btn');
-    var cards = document.querySelectorAll('.story-card');
+    var wrap = document.getElementById('stories-wrap');
+    var items = document.querySelectorAll('.story-card, .lab-card');
+    function apply(f) {
+      btns.forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-filter') === f); });
+      wrap.classList.toggle('is-filtered', f !== 'all');
+      wrap.classList.toggle('show-lab', f === 'ai');
+      items.forEach(function(el) {
+        el.style.display = (f === 'all' || el.getAttribute('data-category') === f) ? '' : 'none';
+      });
+    }
     btns.forEach(function(btn) {
       btn.addEventListener('click', function() {
-        btns.forEach(function(b) { b.classList.remove('active'); });
-        btn.classList.add('active');
         var f = btn.getAttribute('data-filter');
-        cards.forEach(function(card) {
-          if (f === 'all' || card.getAttribute('data-category') === f) {
-            card.style.display = '';
-          } else {
-            card.style.display = 'none';
-          }
-        });
+        apply(f);
+        try { history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f); } catch (e) {}
       });
     });
+    var h = location.hash.replace('#', '');
+    if (h && document.querySelector('.filter-btn[data-filter="' + h + '"]')) apply(h);
   })();
 </script>
 <script src="scripts.js"></script>

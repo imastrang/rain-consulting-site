@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const open = menu.classList.toggle('open');
       toggle.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open);
-      document.body.style.overflow = open ? 'hidden' : '';
+      document.documentElement.classList.toggle('menu-locked', open);
     });
 
     // Close on outside click
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
         menu.classList.remove('open');
         toggle.classList.remove('open');
         toggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+        document.documentElement.classList.remove('menu-locked');
       }
     });
 
@@ -34,18 +34,18 @@ document.addEventListener('DOMContentLoaded', () => {
         menu.classList.remove('open');
         toggle.classList.remove('open');
         toggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+        document.documentElement.classList.remove('menu-locked');
       }
     });
 
     // Close menu when a non-dropdown link is clicked (mobile)
     menu.querySelectorAll('a:not(.btn)').forEach(link => {
       link.addEventListener('click', () => {
-        if (window.innerWidth <= 900) {
+        if (window.innerWidth <= 960) {
           menu.classList.remove('open');
           toggle.classList.remove('open');
           toggle.setAttribute('aria-expanded', 'false');
-          document.body.style.overflow = '';
+          document.documentElement.classList.remove('menu-locked');
         }
       });
     });
@@ -60,11 +60,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Desktop: hover on the whole li
     dd.addEventListener('mouseenter', () => {
-      if (window.innerWidth > 900) openDropdown(dd, caret);
+      if (window.innerWidth > 960) openDropdown(dd, caret);
     });
     dd.addEventListener('mouseleave', () => {
-      if (window.innerWidth > 900) closeDropdown(dd, caret);
+      if (window.innerWidth > 960) closeDropdown(dd, caret);
     });
+
+    // Mobile: tapping the label opens the submenu instead of leaving the page
+    const label = dd.querySelector('.menu-link');
+    if (label) label.addEventListener('click', (e) => {
+      if (window.innerWidth <= 960) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        caret.click();
+      }
+    }, true);
 
     // Caret click toggles dropdown
     caret.addEventListener('click', (e) => {
@@ -153,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Map top-level menu links to the pages that should activate them
   const navSections = {
     'what-we-do': ['ai.html', 'supply-chain.html', 'project-management.html', 'strategy-operations.html', 'technology.html', 'footwear-apparel.html', 'people-change.html'],
-    'how-we-work': ['success-stories.html', 'story-sap-ibp.html', 'story-plm-costing.html', 'story-factory-operations.html', 'story-domestic-supply-chain.html', 'story-otif-improvement.html', 'story-supply-chain-digitization.html', 'story-samples-digitization.html', 'story-logistics-ap.html', 'story-carrier-renegotiation.html', 'story-cost-teardown.html', 'story-lead-time-reengineering.html', 'story-cost-transparency.html', 'story-supply-chain-optimization.html', 'story-footwear-innovation.html', 'story-robotic-manufacturing.html', 'story-plm-supplier-onboarding.html', 'story-sap-resource-planning.html', 'story-container-prioritization.html', 'story-sap-demo-process.html', 'story-plm-uat-process.html', 'story-demand-signal-health.html', 'story-logistics-workflow-documentation.html', 'story-cost-analysis-usa-offshore.html'],
+    'how-we-work': ['success-stories.html', 'story-ai-website-rebuild.html', 'story-parallax-game-design.html', 'story-soleos-dlm.html', 'story-sap-ibp.html', 'story-plm-costing.html', 'story-factory-operations.html', 'story-domestic-supply-chain.html', 'story-otif-improvement.html', 'story-supply-chain-digitization.html', 'story-samples-digitization.html', 'story-logistics-ap.html', 'story-carrier-renegotiation.html', 'story-cost-teardown.html', 'story-lead-time-reengineering.html', 'story-cost-transparency.html', 'story-supply-chain-optimization.html', 'story-footwear-innovation.html', 'story-robotic-manufacturing.html', 'story-plm-supplier-onboarding.html', 'story-sap-resource-planning.html', 'story-container-prioritization.html', 'story-sap-demo-process.html', 'story-plm-uat-process.html', 'story-demand-signal-health.html', 'story-logistics-workflow-documentation.html', 'story-cost-analysis-usa-offshore.html'],
     'who-we-are': ['our-mission.html', 'meet-the-team.html']
   };
 
@@ -240,4 +249,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (next && /^https?:/.test(location.protocol)) {
     next.value = location.origin + location.pathname + '?sent=1#contact';
   }
+})();
+
+// hero experiments: ?hero=proof or ?hero=quiet (default shows the practice index)
+(function () {
+  var v = new URLSearchParams(location.search).get('hero');
+  var hero = document.querySelector('.hero');
+  if (hero && (v === 'proof' || v === 'quiet')) hero.classList.add('hero--' + v);
 })();
