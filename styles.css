@@ -1039,7 +1039,7 @@ html.menu-locked { overflow: hidden; }
 .lab-band__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 18px; }
 .lab-band__head h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
 .lab-band__head p { margin: 0; color: var(--ink-soft); font-size: .92rem; }
-.lab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.lab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .lab-card {
   position: relative; overflow: hidden; display: flex; flex-direction: column;
   min-height: 340px; padding: 24px; border-radius: 16px; color: #fff;
