@@ -1,3 +1,14 @@
+// refresh resets to top: a reload always starts at the hero
+(function () {
+  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  var reload = nav ? nav.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
+  if ('scrollRestoration' in history) history.scrollRestoration = reload ? 'manual' : 'auto';
+  if (reload) {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo(0, 0);
+    window.addEventListener('load', function () { window.scrollTo(0, 0); });
+  }
+})();
 /* rAIn Consulting — scripts.js */
 
 document.addEventListener('DOMContentLoaded', () => {
