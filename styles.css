@@ -1287,3 +1287,8 @@ html.menu-locked { overflow: hidden; }
   .dropdown { padding: .3rem 0; }
   .dropdown li a { padding: .45rem .9rem; margin: 0 4px; }
 }
+/* Desktop dropdowns: one consistent width, balanced padding */
+@media (min-width: 961px) {
+  .dropdown { width: 220px; min-width: 220px; padding: 6px; }
+  .dropdown li a { display: block; padding: .62rem .85rem; margin: 0; border-radius: 6px; }
+}
