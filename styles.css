@@ -899,3 +899,26 @@ main:has(.story-breadcrumb) > .section--sm { border-top: 0; padding-top: clamp(1
   .cta-band { padding: 4.5rem 0; }
   .how__head { gap: 1.5rem; }
 }
+
+/* ── Header: one steady bar. Clear at the very top, solid olive below, no sliding, no blur ── */
+.site-header, .site-header.is-hidden { top: 0; transition: none; }
+.site-header::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--night); border-bottom: 1px solid var(--line-dark); transition: opacity .18s linear; }
+
+/* ── Dark sections carry their own line and text tones ── */
+.section--dark { --line: var(--line-dark); --line-mid: rgba(246, 242, 230, .26); --ink-soft: var(--on-dark-soft); --ink-xs: rgba(246, 242, 230, .5); }
+
+/* ── What We Do on a light ground, so the page alternates dark and light ── */
+.practice { background: var(--paper); color: var(--ink); }
+.practice .sublead { color: var(--ink-soft); }
+.svc-grid { background: var(--line-mid); border-color: var(--line-mid); }
+.svc, .svc:hover { background: var(--paper); }
+.svc:hover { background: #fff; }
+.svc h3 { color: var(--ink); }
+.svc p { color: var(--ink-soft); }
+.svc__icon { stroke: var(--amber-ink); }
+.svc__go { stroke: var(--ink-xs); }
+.svc:hover .svc__go { stroke: var(--amber-ink); }
+.svc::before { background: var(--amber-ink); }
+.svc.glow::after { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 180, 92, .2), transparent 65%); }
+.results.section--dark { background: var(--night); }
+.results .result strong { color: #fff; }

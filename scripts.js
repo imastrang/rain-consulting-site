@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.cta-band').forEach(el => Rain(el, .45));
   }
 
-  /* ---- Header: glass once you leave the top, out of the way while reading down ---- */
+  /* ---- Header: clear at the very top of a page, solid everywhere else ---- */
   const header = document.querySelector('.site-header');
   const bar = document.createElement('div');
   bar.className = 'scroll-progress';
@@ -302,16 +302,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const y = window.scrollY;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.setProperty('--progress', max > 0 ? Math.min(1, y / max) : 0);
-    if (header) {
-      header.classList.toggle('is-solid', y > 24);
-      const menuOpen = root.classList.contains('menu-locked') || header.querySelector('.menu-dropdown.open');
-      if (!menuOpen && Math.abs(y - lastY) > 6) header.classList.toggle('is-hidden', y > lastY && y > 320);
-    }
+    if (header) header.classList.toggle('is-solid', y > 8);
     lastY = y; ticking = false;
   }
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
-  if (header) header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 
   /* ---- Mobile nav toggle ---- */
   const toggle = document.querySelector('.nav-toggle');
