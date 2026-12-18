@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   /* ---- Headline: split into lines that rise once fonts are in ---- */
-  document.querySelectorAll('.hero h1, .page-hero h1').forEach(h1 => {
+  document.querySelectorAll('.hero h1').forEach(h1 => {
     if (h1.querySelector('.line')) return;
     const parts = h1.innerHTML.split(/<br\s*\/?>/i);
     h1.innerHTML = parts.map((p, i) => `<span class="line" style="--i:${i}"><span>${p.trim()}</span></span>`).join('');
@@ -225,7 +225,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     return true;
   }
-  const hashOf = s => { let x = 0; for (let i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) % 9973; return x / 9973; };
 
   /* ---- Rain falling in front of the scene ---- */
   function Rain(host, density) {
@@ -288,11 +287,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.hero').forEach(el => {
       try { Scene(el, { horizon: .6, horizonNarrow: .7, glowX: .72, seed: .37, shade: .42, lift: 1, rain: 5 }); } catch (e) {}
       Rain(el, .8);
-    });
-    document.querySelectorAll('.page-hero').forEach(el => {
-      const k = hashOf(document.title);
-      try { Scene(el, { horizon: .56, horizonNarrow: .66, glowX: .58 + k * .34, seed: 1 + k * 20, shade: .38, lift: .85, rain: 3 }); } catch (e) {}
-      Rain(el, .55);
     });
     document.querySelectorAll('.cta-band').forEach(el => Rain(el, .45));
   }
@@ -431,7 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if ('IntersectionObserver' in window && !reduced) {
     const groups = [
       '.section-head', '.practice__head', '.svc', '.result', '.step', '.about__grid > *',
-      '.split > div:not(.media-wrap)', '.media-wrap', '.contact-info', '.contact-form',
+      '.split > div:not(.media-wrap)', '.contact-info', '.contact-form',
       '.lab-card', '.story-card', '.team-card', '.cta-band .container > *',
       '.story-meta-bar', '.story-headline-stat', '.container--narrow.text-center > *'
     ];
