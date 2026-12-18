@@ -109,8 +109,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.pointerType === 'touch') return;
       const r = host.getBoundingClientRect();
       windTarget = ((e.clientX - r.left) / r.width - .5) * .9;
+      host.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      host.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      host.classList.add('is-lit');
     });
-    host.addEventListener('pointerleave', () => { windTarget = .12; });
+    host.addEventListener('pointerleave', () => { windTarget = .12; host.classList.remove('is-lit'); });
   }
   if ('ResizeObserver' in window && 'IntersectionObserver' in window) {
     document.querySelectorAll('.hero').forEach(el => Rain(el, 1));
