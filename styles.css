@@ -922,3 +922,11 @@ main:has(.story-breadcrumb) > .section--sm { border-top: 0; padding-top: clamp(1
 .svc.glow::after { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 180, 92, .2), transparent 65%); }
 .results.section--dark { background: var(--night); }
 .results .result strong { color: #fff; }
+
+/* ── Hero without the banner; the banner now closes the results section ── */
+.hero { padding-bottom: clamp(3rem, 8vh, 5.5rem); }
+.results .ticker { margin-top: clamp(1.5rem, 3vw, 2.25rem); padding: 0; }
+.results .ticker a { color: var(--on-dark-soft); }
+.results .ticker a:hover, .results .ticker a strong { color: #fff; }
+.results { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+.ticker__track.is-running { animation-duration: 110s; }
