@@ -430,7 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---- Content rises as it arrives ---- */
   if ('IntersectionObserver' in window && !reduced) {
     const groups = [
-      '.section-head', '.practice__head', '.svc-row', '.result', '.step', '.about__grid > *',
+      '.section-head', '.practice__head', '.svc', '.result', '.step', '.about__grid > *',
       '.split > div:not(.media-wrap)', '.media-wrap', '.contact-info', '.contact-form',
       '.lab-card', '.story-card', '.team-card', '.cta-band .container > *',
       '.story-meta-bar', '.story-headline-stat', '.container--narrow.text-center > *'
@@ -474,7 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---- Light follows the pointer across cards ---- */
   if (window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.story-card, .team-card, .story-next a').forEach(card => {
+    document.querySelectorAll('.svc, .story-card, .team-card, .story-next a').forEach(card => {
       card.classList.add('glow');
       card.addEventListener('pointermove', e => {
         const r = card.getBoundingClientRect();
@@ -524,7 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
       if (Math.abs(tx - cx) + Math.abs(ty - cy) > .2) requestAnimationFrame(loop); else moving = false;
     };
-    const VIEW_SEL = '.svc-row, .result, .story-card, .lab-card, .story-next a';
+    const VIEW_SEL = '.result, .story-card, .lab-card, .story-next a';
     window.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
       tx = e.clientX; ty = e.clientY;

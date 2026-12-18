@@ -712,3 +712,47 @@ html:not(.js) .statement span { opacity: 1; }
 .cursor.is-view svg { opacity: 1; transform: none; }
 .btn { transition: color .35s var(--ease), border-color .35s var(--ease), transform .5s var(--ease); }
 @media (hover: hover) and (min-width: 961px) { .svc-row:hover .svc-row__go { opacity: 0; } }
+
+/* ── Practice grid: all six in one view ── */
+.practice { padding: clamp(3.5rem, 7vh, 5.5rem) 0 clamp(4rem, 8vh, 6rem); }
+.practice__head { margin-bottom: clamp(1.75rem, 4vh, 3rem); align-items: end; }
+.practice__head h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); }
+.practice__head .eyebrow { margin-bottom: .9rem; }
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); overflow: hidden; }
+.svc {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column;
+  padding: clamp(1.25rem, 2.2vw, 2rem); min-height: clamp(180px, 24vh, 250px); background: var(--night);
+  transition: background .4s ease;
+}
+.svc:hover { background: #0f242c; }
+.svc.glow::after { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(242,180,92,.16), transparent 65%); }
+.svc__top { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: clamp(1.25rem, 3.5vh, 2.25rem); }
+.svc__icon { width: clamp(40px, 3.6vw, 52px); height: clamp(40px, 3.6vw, 52px); fill: none; stroke: var(--amber); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .6s var(--ease); }
+.svc__icon * { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.svc.rv .svc__icon * { stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s ease calc(var(--d, 0) * 90ms + .25s); }
+.svc.rv.in .svc__icon * { stroke-dashoffset: 0; }
+.svc:hover .svc__icon * { animation: svc-draw 1s var(--ease); }
+@keyframes svc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.svc__go { width: 22px; height: 22px; fill: none; stroke: var(--on-dark-soft); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s var(--ease), stroke .3s; }
+.svc:hover .svc__go { transform: translate(4px, -4px); stroke: var(--amber); }
+.svc h3 { font-size: clamp(1.35rem, 2vw, 1.85rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.05; color: #fff; margin-bottom: .55rem; }
+.svc p { font-size: .95rem; line-height: 1.5; color: var(--on-dark-soft); max-width: 38ch; }
+.svc::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.svc:hover::before { transform: scaleX(1); }
+@media (max-width: 960px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) {
+  .practice__head .sublead { display: none; }
+  .svc { min-height: 0; padding: 1rem 1rem 1.1rem; }
+  .svc__top { padding-bottom: 1.1rem; }
+  .svc__icon { width: 34px; height: 34px; }
+  .svc__go { width: 18px; height: 18px; }
+  .svc h3 { font-size: 1.14rem; margin: 0; letter-spacing: -.025em; }
+  .svc p { display: none; }
+}
+@media (max-height: 760px) and (min-width: 961px) {
+  .practice { padding: 2.75rem 0 3.25rem; }
+  .practice__head { margin-bottom: 1.5rem; }
+  .svc { min-height: 0; padding: 1.25rem 1.5rem 1.35rem; }
+  .svc__top { padding-bottom: .9rem; }
+  .svc__icon { width: 38px; height: 38px; }
+}
