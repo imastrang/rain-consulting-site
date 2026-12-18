@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const STEP = `precision highp float;uniform sampler2D t;uniform vec2 d;varying vec2 vUv;
     void main(){vec4 i=texture2D(t,vUv);vec2 dx=vec2(d.x,0.),dy=vec2(0.,d.y);
     float a=(texture2D(t,vUv-dx).r+texture2D(t,vUv-dy).r+texture2D(t,vUv+dx).r+texture2D(t,vUv+dy).r)*.25;
-    i.g+=(a-i.r)*2.;i.g*=.988;i.r+=i.g;
+    i.g+=(a-i.r)*2.;i.g*=.974;i.r+=i.g;
     vec2 e=min(vUv,1.-vUv);i.r*=smoothstep(0.,.03,min(e.x,e.y));gl_FragColor=i;}`;
   const VIEW = `precision highp float;
     uniform sampler2D uSim;uniform vec2 uRes;uniform float uTime,uHorizon,uGlowX,uSeed,uSim0,uShade,uLift,uFloor;
@@ -82,14 +82,14 @@ document.addEventListener('DOMContentLoaded', () => {
         float z=1./max(d,.02);
         vec2 w=vec2((uv.x-.5)*asp*z,z);
         float t=uTime;
-        vec2 n=(vec2(n2(w*vec2(7.,24.)+vec2(t*.3,t*.6)),n2(w*vec2(7.,24.)+vec2(5.2-t*.25,1.3+t*.5)))-.5)*.13;
+        vec2 n=(vec2(n2(w*vec2(7.,24.)+vec2(t*.1,t*.18)),n2(w*vec2(7.,24.)+vec2(5.2-t*.08,1.3+t*.15)))-.5)*.06;
         if(uSim0>.5){
           vec2 s=vec2(w.x/8.+.5,(w.y-1.)/8.);
           if(s.x>0.&&s.x<1.&&s.y>0.&&s.y<1.){
             float e=1./512.;
             float hx=texture2D(uSim,s+vec2(e,0.)).r-texture2D(uSim,s-vec2(e,0.)).r;
             float hz=texture2D(uSim,s+vec2(0.,e)).r-texture2D(uSim,s-vec2(0.,e)).r;
-            n+=vec2(hx,hz)*30.*smoothstep(9.,3.5,z);
+            n+=vec2(hx,hz)*20.*smoothstep(9.,3.5,z);
           }
         }
         vec2 rp=vec2(p.x+n.x*.06*(.25+d),uHorizon+(uHorizon-uv.y)+n.y*.07*(.04+d));
@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
         vec3 refl=scene(rp,asp);
         col=mix(vec3(.028,.08,.1),refl,mix(.9,.5,d));
         float gl=exp(-pow((p.x-uGlowX*asp)/(.16+d*.6),2.));
-        col+=AMBER*pow(max(0.,n.y*1.3-abs(n.x)*.2),1.3)*(gl*1.3+.12)*uLift;
+        col+=AMBER*pow(max(0.,n.y*1.3-abs(n.x)*.2),1.3)*(gl*1.05+.05)*uLift;
         col+=vec3(.55,.8,.82)*pow(max(0.,-n.y),1.6)*.1;
         col*=mix(1.,.6,d*d);
         col+=TIDE*.25*exp(-d*60.);
@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; clock += dt;
       if (sim) {
         acc += dt * o.rain;
-        while (acc > 1) { acc -= 1; const sy = horizon * (1 - Math.pow(Math.random(), 1.6) * .97); addDrop(Math.random(), sy, .007 + Math.random() * .009, .09 + Math.random() * .12); }
+        while (acc > 1) { acc -= 1; const sy = horizon * (1 - Math.pow(Math.random(), 1.6) * .97); addDrop(Math.random(), sy, .006 + Math.random() * .006, .06 + Math.random() * .07); }
         gl.useProgram(sim.step.p); gl.uniform2f(sim.step.u.d, 1 / N, 1 / N);
         pass(sim.step, sim.a, sim.b); swap();
       }
@@ -217,11 +217,11 @@ document.addEventListener('DOMContentLoaded', () => {
     host.addEventListener('pointermove', e => {
       const r = host.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width, sy = 1 - (e.clientY - r.top) / r.height;
       if (Math.hypot(sx - lx, sy - ly) < .006) return; lx = sx; ly = sy;
-      addDrop(sx, sy, .013, .055);
+      addDrop(sx, sy, .011, .03);
     });
     host.addEventListener('pointerdown', e => {
       const r = host.getBoundingClientRect();
-      addDrop((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height, .03, .35);
+      addDrop((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height, .022, .2);
     });
     return true;
   }
@@ -286,12 +286,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   if ('ResizeObserver' in window && 'IntersectionObserver' in window) {
     document.querySelectorAll('.hero').forEach(el => {
-      try { Scene(el, { horizon: .6, horizonNarrow: .7, glowX: .72, seed: .37, shade: .42, lift: 1, rain: 26 }); } catch (e) {}
+      try { Scene(el, { horizon: .6, horizonNarrow: .7, glowX: .72, seed: .37, shade: .42, lift: 1, rain: 5 }); } catch (e) {}
       Rain(el, .8);
     });
     document.querySelectorAll('.page-hero').forEach(el => {
       const k = hashOf(document.title);
-      try { Scene(el, { horizon: .56, horizonNarrow: .66, glowX: .58 + k * .34, seed: 1 + k * 20, shade: .38, lift: .85, rain: 16 }); } catch (e) {}
+      try { Scene(el, { horizon: .56, horizonNarrow: .66, glowX: .58 + k * .34, seed: 1 + k * 20, shade: .38, lift: .85, rain: 3 }); } catch (e) {}
       Rain(el, .55);
     });
     document.querySelectorAll('.cta-band').forEach(el => Rain(el, .45));
