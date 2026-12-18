@@ -15,9 +15,10 @@
   <meta name="twitter:title" content="rAIn Consulting — Strategy, Operations &amp; Delivery" />
   <meta name="twitter:description" content="A Pacific Northwest consulting firm helping leaders turn strategy into outcomes." />
   <link rel="canonical" href="https://rainconsultingpdx.com/" />
-  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-  <script>(function(d){var h=d.documentElement;h.classList.add('fonts-wait');var done=function(){h.classList.remove('fonts-wait')};try{Promise.all([d.fonts.load('700 1em Fraunces'),d.fonts.load('400 1em Inter')]).then(done,done)}catch(e){done()}setTimeout(done,1200)})(document);</script>
+  <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#0b1b22">
+  <script>(function(d){var h=d.documentElement;h.classList.add('js');window.__fontsReady=new Promise(function(r){try{Promise.all([d.fonts.load('400 1em "Bricolage Grotesque"'),d.fonts.load('400 1em "Instrument Sans"')]).then(r,r)}catch(e){r()}setTimeout(r,1200)});setTimeout(function(){h.classList.add('is-ready')},3000)})(document);</script>
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -91,88 +92,103 @@
 
 <!-- HERO -->
 <section class="hero snap-section" aria-label="Introduction">
-  <div class="hero__bg" style="background-image:url('assets/photos/photo-1476820865390-c52aeebb9891.jpg');"></div>
-  <div class="hero__overlay"></div>
   <div class="hero__content container">
     <div class="hero__copy">
-      <span class="hero__brand">rAIn Consulting &nbsp;·&nbsp; Portland, Oregon</span>
-      <h1>We make work simple.</h1>
+      <h1>We make<br>work simple.</h1>
       <p class="lead">Strategy. Operations. Delivery. <br class="br-m">Done right.</p>
       <div class="hero__actions">
         <a class="btn btn--primary btn--lg" href="#contact">Get in touch</a>
         <a class="btn btn--ghost btn--lg" href="#services">What we do</a>
       </div>
     </div>
-    
-    
+    <div class="hero__foot">
+      <a href="#services"><i aria-hidden="true"></i>Scroll</a>
+      <span>Portland, Oregon, <span class="pdx-time"></span></span>
+    </div>
   </div>
-  <div class="hero-proof" aria-hidden="true"><div class="container hero-proof__row">
-      <div class="hero-proof__item"><strong>27</strong><span>client engagements written up</span></div>
-      <div class="hero-proof__item"><strong>4</strong><span>countries of factory floor time</span></div>
-      <div class="hero-proof__item"><strong>6</strong><span>practice areas</span></div>
-    </div></div>
 </section>
 
 <!-- SERVICES -->
-<section id="services" class="section snap-section section--muted" aria-labelledby="services-title">
+<section id="services" class="section section--dark practice snap-section" aria-labelledby="services-title">
   <div class="container">
-    <header class="section-head center">
-      <p class="eyebrow">What We Do</p>
-      <h2 id="services-title">Built for the work that matters most</h2>
+    <header class="practice__head">
+      <div>
+        <p class="eyebrow">What We Do</p>
+        <h2 id="services-title">Built for the work that matters most</h2>
+      </div>
       <p class="sublead">From strategy to delivery, we partner with leaders on the initiatives that define outcomes.</p>
     </header>
-    <div class="services-grid">
-
-      <div class="service-card">
-        <div class="service-card__num">01</div>
+    <div class="svc-list">
+      <a class="svc-row" href="ai.html">
         <h3>Artificial Intelligence</h3>
         <p>Practical AI that improves decisions and removes friction. Not technology for technology's sake.</p>
-        <a href="ai.html">Learn more →</a>
-      </div>
-
-      <div class="service-card">
-        <div class="service-card__num">02</div>
+        <span class="svc-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="svc-row" href="supply-chain.html">
         <h3>Supply Chain</h3>
         <p>Demand and supply alignment, cost clarity, and on-time delivery discipline for complex global operations.</p>
-        <a href="supply-chain.html">Learn more →</a>
-      </div>
-
-      <div class="service-card">
-        <div class="service-card__num">03</div>
+        <span class="svc-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="svc-row" href="project-management.html">
         <h3>Project Management</h3>
         <p>Clear owners, defined milestones, and a single source of truth. We lead programs so your teams can focus.</p>
-        <a href="project-management.html">Learn more →</a>
-      </div>
-
-      <div class="service-card">
-        <div class="service-card__num">04</div>
+        <span class="svc-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="svc-row" href="strategy-operations.html">
         <h3>Strategy &amp; Operations</h3>
         <p>Operating model design that people actually use. Clear roles, clean handoffs, and the org changes that make it stick.</p>
-        <a href="strategy-operations.html">Learn more →</a>
-      </div>
-
-      <div class="service-card">
-        <div class="service-card__num">05</div>
+        <span class="svc-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="svc-row" href="technology.html">
         <h3>Technology</h3>
         <p>Product strategy and technology delivery for platforms from concept through launch and scale.</p>
-        <a href="technology.html">Learn more →</a>
-      </div>
-
-      <div class="service-card">
-        <div class="service-card__num">06</div>
+        <span class="svc-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="svc-row" href="footwear-apparel.html">
         <h3>Footwear &amp; Apparel</h3>
         <p>Deep expertise in product creation, calendar management, and go-to-market for footwear and apparel brands.</p>
-        <a href="footwear-apparel.html">Learn more →</a>
-      </div>
+        <span class="svc-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
 
+<!-- RESULTS -->
+<section id="results" class="section results" aria-labelledby="results-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">Selected Results</p>
+      <h2 id="results-title">The numbers that came out of the work.</h2>
+    </header>
+    <div class="results__grid">
+      <a class="result" href="story-workday-performance.html">
+        <strong><span data-count="80000">80,000</span></strong>
+        <p>Employees live on schedule with new Workday goal setting and performance management.</p>
+        <span>Read story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="result" href="story-label-lead-time.html">
+        <strong><span data-count="14" data-from="45">14</span><small>days</small></strong>
+        <p>Label lead time for a global footwear brand, cut from 45 days.</p>
+        <span>Read story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="result" href="story-cost-transparency.html">
+        <strong>$<span data-count="2.4">2.4</span>M</strong>
+        <p>Annual savings from a 12% unit cost reduction on a $50M legacy line.</p>
+        <span>Read story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="result" href="story-otif-improvement.html">
+        <strong><span data-count="70" data-from="20">70</span>%</strong>
+        <p>Monthly on time, in full delivery to wholesale, up from about 20% in eight months.</p>
+        <span>Read story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
 
 <!-- HOW WE WORK -->
-<section id="how-we-work" class="section snap-section" aria-labelledby="approach-title">
+<section id="how-we-work" class="section section--muted snap-section" aria-labelledby="approach-title">
   <div class="container">
-    <header class="section-head center">
+    <header class="section-head">
       <p class="eyebrow">How We Work</p>
       <h2 id="approach-title">Simple steps. Real outcomes.</h2>
       <p class="sublead">Short meetings. Clear owners. One source of truth.</p>
@@ -194,7 +210,7 @@
         <p>We lead teams and partners, surface problems early, and stay focused on finishing strong.</p>
       </div>
     </div>
-    <div class="actions" style="justify-content: flex-start; margin-top: 1.75rem;">
+    <div class="actions" style="margin-top: clamp(2.5rem, 5vw, 4rem);">
       <a class="btn btn--primary btn--lg" href="#contact">Work with us</a>
       <a class="btn btn--outline btn--lg" href="success-stories.html">See our work →</a>
     </div>
@@ -202,20 +218,19 @@
 </section>
 
 <!-- ABOUT -->
-<section id="about" class="section snap-section section--muted" aria-labelledby="about-title">
+<section id="about" class="section section--dark snap-section" aria-labelledby="about-title">
   <div class="container">
-    <div class="split">
-      <div class="media-wrap">
-        <img src="assets/photos/photo-1521737604893-d14cc237f11d.jpg" alt="Team collaborating" loading="lazy" />
-      </div>
+    <div class="about__grid">
       <div>
         <p class="eyebrow">Who We Are</p>
         <h2 id="about-title">A Pacific Northwest firm built on steady delivery.</h2>
-        <p class="lead" style="margin-top:var(--sp-4);">We are operators first. We bring Fortune 500 experience, startup discipline, and financial rigor to every engagement. The best consulting is the kind that actually gets done.</p>
+      </div>
+      <div>
+        <p class="lead">We are operators first. We bring Fortune 500 experience, startup discipline, and financial rigor to every engagement. The best consulting is the kind that actually gets done.</p>
         <div class="feature-list">
           <div class="feature-item">
             <div class="feature-item__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             </div>
             <div class="feature-item__body">
               <h4>Program &amp; portfolio leadership</h4>
@@ -224,7 +239,7 @@
           </div>
           <div class="feature-item">
             <div class="feature-item__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             </div>
             <div class="feature-item__body">
               <h4>Rooted in Portland, Oregon</h4>
@@ -233,7 +248,7 @@
           </div>
           <div class="feature-item">
             <div class="feature-item__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
             </div>
             <div class="feature-item__body">
               <h4>Honest data, no drama</h4>
@@ -242,8 +257,8 @@
           </div>
         </div>
         <div class="actions mt-7">
-          <a class="btn btn--primary" href="#contact">Start a conversation</a>
-          <a class="btn btn--outline" href="meet-the-team.html">Meet the team →</a>
+          <a class="btn btn--ghost btn--lg" href="#contact">Start a conversation</a>
+          <a class="btn btn--outline btn--lg" href="meet-the-team.html">Meet the team →</a>
         </div>
       </div>
     </div>
