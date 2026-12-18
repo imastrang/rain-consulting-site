@@ -661,3 +661,8 @@ main:has(.story-breadcrumb) .page-hero .lead { font-size: 1rem; color: var(--on-
 .page-hero__content::after { content: ""; display: block; height: 1px; background: var(--line-dark); margin-top: clamp(2rem, 4vw, 3.5rem); }
 .page-hero { padding-bottom: clamp(1.75rem, 3vw, 2.5rem); }
 html { scrollbar-color: #3a4d53 var(--night); }
+
+/* ── Hero depth: lights behind, headline in front ── */
+.hero::before { opacity: .55; }
+.hero__copy h1 { text-shadow: 0 6px 60px rgba(5, 14, 18, .55); }
+.hero__foot { justify-content: flex-start; }

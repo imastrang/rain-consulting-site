@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   (window.__fontsReady || Promise.resolve()).then(ready, ready);
 
   /* ---- Rain ---- */
-  function Rain(host, density) {
+  function Rain(host, density, city) {
     const canvas = document.createElement('canvas');
     canvas.className = 'rain';
     canvas.setAttribute('aria-hidden', 'true');
@@ -44,7 +44,58 @@ document.addEventListener('DOMContentLoaded', () => {
       { speed: 820, len: 22, alpha: .17, width: 1 },
       { speed: 1250, len: 38, alpha: .26, width: 1.25 }
     ];
+    // city lights out of focus behind the rain, with their reflections on wet pavement
+    const COLORS = [[242,180,92],[255,214,150],[242,180,92],[120,190,200],[255,236,210],[226,96,72],[242,160,70]];
+    const sprites = COLORS.map(c => {
+      const s = document.createElement('canvas'); s.width = s.height = 256;
+      const g = s.getContext('2d'), grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+      const rgb = c.join(',');
+      grd.addColorStop(0, `rgba(${rgb},.5)`); grd.addColorStop(.72, `rgba(${rgb},.46)`);
+      grd.addColorStop(.86, `rgba(${rgb},.62)`); grd.addColorStop(.93, `rgba(${rgb},.3)`); grd.addColorStop(1, `rgba(${rgb},0)`);
+      g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+      return s;
+    });
+    let lights = [], px = 0, py = 0, pxT = 0, pyT = 0, clock = 0;
+    function seedLights() {
+      let a = 7;
+      const rnd = () => (a = (a * 16807) % 2147483647) / 2147483647;
+      const narrow = w < 700;
+      lights = Array.from({ length: narrow ? 16 : 30 }, () => {
+        const depth = rnd();                       // 0 far, 1 near
+        return {
+          x: narrow ? .04 + rnd() * .96 : .34 + Math.pow(rnd(), .8) * .72,
+          y: -(.03 + rnd() * (narrow ? .26 : .38)) * (1 - depth * .25),
+          r: (narrow ? 10 : 14) + depth * depth * (narrow ? 46 : 92) + rnd() * 10,
+          c: Math.floor(rnd() * COLORS.length),
+          a: .55 - depth * .3 + rnd() * .15,
+          depth, ph: rnd() * 6.28, sp: .3 + rnd() * .9
+        };
+      }).sort((p, q) => p.depth - q.depth);
+    }
+    function drawCity() {
+      const narrow = w < 700, hy = h * (narrow ? .40 : .66);
+      px += (pxT - px) * .04; py += (pyT - py) * .04;
+      ctx.globalCompositeOperation = 'lighter';
+      for (const L of lights) {
+        const x = L.x * w - px * (18 + L.depth * 70), y = hy + L.y * h - py * (8 + L.depth * 26);
+        const al = L.a * (.8 + .2 * Math.sin(clock * L.sp + L.ph));
+        ctx.globalAlpha = al;
+        ctx.drawImage(sprites[L.c], x - L.r, y - L.r, L.r * 2, L.r * 2);
+        // reflection: stretched down the wet street, broken by ripples
+        const ry = hy + (hy - y) * .55 + L.r * .6, rw = L.r * .8, rh = L.r * (3 + L.depth * 2.5);
+        ctx.globalAlpha = al * .3;
+        ctx.drawImage(sprites[L.c], x - rw + Math.sin(clock * 1.3 + L.ph) * 2, ry - rh * .25, rw * 2, rh);
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+      // horizon haze and the dark the headline sits on
+      let g = ctx.createLinearGradient(0, hy - 60, 0, hy + 90);
+      g.addColorStop(0, 'rgba(11,27,34,0)'); g.addColorStop(.5, 'rgba(11,27,34,.34)'); g.addColorStop(1, 'rgba(11,27,34,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, hy - 60, w, 150);
+      if (narrow) { g = ctx.createLinearGradient(0, h * .34, 0, h * .62); g.addColorStop(0, 'rgba(11,27,34,0)'); g.addColorStop(1, 'rgba(11,27,34,.82)'); ctx.fillStyle = g; ctx.fillRect(0, h * .34, w, h * .66); }
+      else { g = ctx.createLinearGradient(0, 0, w * .62, 0); g.addColorStop(0, 'rgba(11,27,34,.9)'); g.addColorStop(.55, 'rgba(11,27,34,.55)'); g.addColorStop(1, 'rgba(11,27,34,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w * .62, h); }
+    }
     function seed() {
+      if (city) seedLights();
       const count = Math.min(420, Math.round(w * h / 5200 * density));
       drops = Array.from({ length: count }, () => {
         const r = Math.random();
@@ -63,6 +114,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     function draw(dt) {
       ctx.clearRect(0, 0, w, h);
+      clock += dt;
+      if (city) drawCity();
       wind += (windTarget - wind) * Math.min(1, dt * 2.5);
       for (let li = 0; li < 3; li++) {
         const L = LAYERS[li];
@@ -112,11 +165,12 @@ document.addEventListener('DOMContentLoaded', () => {
       host.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       host.style.setProperty('--my', (e.clientY - r.top) + 'px');
       host.classList.add('is-lit');
+      pxT = (e.clientX - r.left) / r.width - .5; pyT = (e.clientY - r.top) / r.height - .5;
     });
-    host.addEventListener('pointerleave', () => { windTarget = .12; host.classList.remove('is-lit'); });
+    host.addEventListener('pointerleave', () => { windTarget = .12; pxT = pyT = 0; host.classList.remove('is-lit'); });
   }
   if ('ResizeObserver' in window && 'IntersectionObserver' in window) {
-    document.querySelectorAll('.hero').forEach(el => Rain(el, 1));
+    document.querySelectorAll('.hero').forEach(el => Rain(el, 1, true));
     document.querySelectorAll('.page-hero').forEach(el => Rain(el, .7));
     document.querySelectorAll('.cta-band').forEach(el => Rain(el, .45));
   }
