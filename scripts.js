@@ -444,14 +444,25 @@ document.addEventListener('DOMContentLoaded', () => {
       el.classList.add('rv');
       io.observe(el);
     });
+    // How we work plays as a sequence: the line travels and each step wakes in turn
     const steps = document.querySelector('.steps');
-    if (steps) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { steps.classList.add('in'); o.disconnect(); } }), { threshold: .3 }).observe(steps);
+    if (steps) {
+      const list = Array.from(steps.querySelectorAll('.step'));
+      new IntersectionObserver((es, o) => es.forEach(e => {
+        if (!e.isIntersecting) return; o.disconnect();
+        steps.classList.add('in');
+        list.forEach((s, i) => setTimeout(() => {
+          s.classList.add('is-on');
+          steps.style.setProperty('--p', i === list.length - 1 ? 1 : (i + .5) / list.length);
+        }, 250 + i * 850));
+      }), { threshold: .35 }).observe(steps);
+    }
     // filtered cards must not stay hidden if they were never scrolled to
     document.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () =>
       document.querySelectorAll('.story-card.rv, .lab-card.rv').forEach(c => c.classList.add('in'))));
   } else {
     const steps = document.querySelector('.steps');
-    if (steps) steps.classList.add('in');
+    if (steps) { steps.classList.add('in'); steps.style.setProperty('--p', 1); steps.querySelectorAll('.step').forEach(s => s.classList.add('is-on')); }
   }
 
   /* ---- Numbers count to their value ---- */
@@ -512,37 +523,16 @@ document.addEventListener('DOMContentLoaded', () => {
     paint();
   } else statements.forEach(el => Array.from(el.children).forEach(s => s.classList.add('on')));
 
-  /* ---- Pointer companion and buttons that lean toward it (mouse only) ---- */
+  /* ---- Buttons lean toward the pointer (mouse only) ---- */
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
-    const cur = document.createElement('div');
-    cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true');
-    cur.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
-    document.body.appendChild(cur);
-    let cx = -100, cy = -100, tx = -100, ty = -100, moving = false;
-    const loop = () => {
-      cx += (tx - cx) * .22; cy += (ty - cy) * .22;
-      cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      if (Math.abs(tx - cx) + Math.abs(ty - cy) > .2) requestAnimationFrame(loop); else moving = false;
-    };
-    const VIEW_SEL = '.result, .story-card, .lab-card, .story-next a';
-    window.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      tx = e.clientX; ty = e.clientY;
-      if (cx < -50) { cx = tx; cy = ty; }
-      cur.classList.add('is-on');
-      cur.classList.toggle('is-view', !!(e.target.closest && e.target.closest(VIEW_SEL)));
-      if (!moving) { moving = true; requestAnimationFrame(loop); }
-    }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => cur.classList.remove('is-on'));
-    window.addEventListener('scroll', () => {
-      if (cx < -50) return;
-      const el = document.elementFromPoint(tx, ty);
-      cur.classList.toggle('is-view', !!(el && el.closest && el.closest(VIEW_SEL)));
-    }, { passive: true });
+    document.querySelectorAll('.btn').forEach(btn => btn.addEventListener('pointerenter', e => {
+      const r = btn.getBoundingClientRect();
+      btn.style.setProperty('--bx', (e.clientX - r.left) + 'px'); btn.style.setProperty('--by', (e.clientY - r.top) + 'px');
+    }));
     document.querySelectorAll('.btn--lg, .nav-cta .btn').forEach(btn => {
       btn.addEventListener('pointermove', e => {
         const r = btn.getBoundingClientRect();
-        btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`;
+        btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .1}px, ${(e.clientY - r.top - r.height / 2) * .16}px)`;
       });
       btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
     });

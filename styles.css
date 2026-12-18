@@ -699,19 +699,7 @@ html:not(.js) .statement span { opacity: 1; }
 .about__grid > div:first-child { position: sticky; top: calc(var(--header-h) + 2rem); }
 @media (max-width: 960px) { .about__grid > div:first-child { position: static; } }
 
-/* ── Pointer companion ── */
-.cursor {
-  position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none;
-  width: 76px; height: 76px; margin: -38px 0 0 -38px; display: grid; place-items: center;
-  color: var(--ink); opacity: 0; transition: opacity .3s;
-}
-.cursor::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--amber); transform: scale(.1); transition: transform .45s var(--ease), opacity .3s; opacity: .9; }
-.cursor svg { position: relative; width: 22px; height: 22px; opacity: 0; transform: scale(.5); transition: opacity .25s, transform .45s var(--ease); }
-.cursor.is-on { opacity: 1; }
-.cursor.is-view::before { transform: scale(1); opacity: 1; }
-.cursor.is-view svg { opacity: 1; transform: none; }
 .btn { transition: color .35s var(--ease), border-color .35s var(--ease), transform .5s var(--ease); }
-@media (hover: hover) and (min-width: 961px) { .svc-row:hover .svc-row__go { opacity: 0; } }
 
 /* ── Practice grid: all six in one view ── */
 .practice { padding: clamp(3.5rem, 7vh, 5.5rem) 0 clamp(4rem, 8vh, 6rem); }
@@ -756,3 +744,59 @@ html:not(.js) .statement span { opacity: 1; }
   .svc__top { padding-bottom: .9rem; }
   .svc__icon { width: 38px; height: 38px; }
 }
+
+/* ── How we work: a sequence that plays ── */
+.steps::after { transform: scaleX(var(--p, 0)); transition: transform .85s var(--ease); background: var(--amber); height: 2px; top: -1px; }
+.steps.in::after { transform: scaleX(var(--p, 0)); }
+.step { padding-top: 2.25rem; }
+.step::before { background: var(--fog); border: 2px solid var(--line-mid); margin: -3px; transition: background .4s, border-color .4s, box-shadow .6s; }
+.section--muted .step::before { border-color: var(--line-mid); }
+.step.is-on::before { background: var(--amber); border-color: var(--amber); box-shadow: 0 0 0 6px rgba(242,180,92,.22); }
+.step > * { opacity: .28; transition: opacity .7s ease; }
+.step.is-on > * { opacity: 1; }
+.step__num { margin-bottom: 1.25rem; transition: color .5s, opacity .7s; }
+.step.is-on .step__num { color: var(--amber-ink); }
+.step__art { width: 132px; height: 72px; margin-bottom: 1.5rem; fill: none; stroke: var(--tide); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.step__art .am { stroke: var(--amber-ink); } .step__art .amf { fill: var(--amber); stroke: none; }
+.step__art * { transform-box: fill-box; transform-origin: center; }
+/* listen: a drop lands, rings travel out */
+.is-on .art-listen .drop { animation: a-drop 3.2s ease-in infinite; }
+.is-on .art-listen .ring { animation: a-ring 3.2s ease-out infinite; }
+.is-on .art-listen .ring:nth-of-type(2) { animation-delay: .25s; } .is-on .art-listen .ring:nth-of-type(3) { animation-delay: .5s; }
+@keyframes a-drop { 0% { transform: translateY(-14px); opacity: 0; } 8% { opacity: 1; } 22% { transform: translateY(16px); opacity: 1; } 26%, 100% { transform: translateY(18px); opacity: 0; } }
+@keyframes a-ring { 0%, 22% { transform: scale(.2); opacity: 0; } 34% { opacity: 1; } 100% { transform: scale(1.12); opacity: 0; } }
+/* plan: the schedule builds, a marker sweeps across */
+.art-plan .bar { transform-origin: left center; }
+.is-on .art-plan .bar { animation: a-bar 4.2s var(--ease) infinite; }
+.is-on .art-plan .bar:nth-of-type(2) { animation-delay: .28s; } .is-on .art-plan .bar:nth-of-type(3) { animation-delay: .56s; }
+.is-on .art-plan .sweep { animation: a-sweep 4.2s linear infinite; }
+@keyframes a-bar { 0% { transform: scaleX(0); } 26%, 86% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes a-sweep { 0% { transform: translateX(0); opacity: 0; } 10% { opacity: 1; } 80% { transform: translateX(104px); opacity: 1; } 90%, 100% { transform: translateX(104px); opacity: 0; } }
+/* deliver: the circle closes, the check lands */
+.art-deliver .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.is-on .art-deliver .draw { animation: a-draw 4s var(--ease) infinite; }
+.is-on .art-deliver .draw:nth-of-type(2) { animation-delay: .55s; }
+.is-on .art-deliver .pulse { animation: a-pulse 4s ease-out infinite; }
+@keyframes a-draw { 0% { stroke-dashoffset: 1; } 28%, 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes a-pulse { 0%, 36% { transform: scale(.9); opacity: 0; } 44% { opacity: .9; } 78%, 100% { transform: scale(1.5); opacity: 0; } }
+@media (hover: hover) and (min-width: 961px) {
+  .steps:hover .step.is-on:not(:hover) > * { opacity: .4; }
+}
+@media (max-width: 960px) {
+  .steps::after { transform: scaleY(var(--p, 0)); width: 2px; left: -1px; top: 0; }
+  .steps.in::after { transform: scaleY(var(--p, 0)); }
+  .step { padding-top: 0; }
+  .step__art { width: 110px; height: 60px; margin-bottom: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step__art * { animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
+  .step__art .pulse, .step__art .sweep, .step__art .drop { display: none; }
+}
+
+/* ── Buttons fill as a slow ripple from where the pointer enters ── */
+.btn::before {
+  inset: auto; left: var(--bx, 50%); top: var(--by, 50%); width: 240%; aspect-ratio: 1; border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0); transition: transform 1.25s cubic-bezier(.45, .05, .25, 1);
+}
+.btn:hover::before, .btn:focus-visible::before { transform: translate(-50%, -50%) scale(1); }
+.btn { transition: color .7s ease .2s, border-color .9s ease, transform .9s var(--ease); }
