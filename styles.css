@@ -655,7 +655,7 @@ main:has(.story-breadcrumb) .page-hero .lead { font-size: 1rem; color: var(--on-
 .story-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--c, var(--amber)); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
 .story-card:hover::before { transform: scaleX(1); }
 /* tighter rhythm between a heading and what follows */
-.section-head h2 + .sublead, .practice__head h2 { margin-top: 0; }
+.section-head h2 + .sublead { margin-top: 1.1rem; }
 .results .section-head { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 /* page hero ends on a hairline, like the home hero */
 .page-hero__content::after { content: ""; display: block; height: 1px; background: var(--line-dark); margin-top: clamp(2rem, 4vw, 3.5rem); }
@@ -666,3 +666,49 @@ html { scrollbar-color: #3a4d53 var(--night); }
 .hero::before { opacity: .55; }
 .hero__copy h1 { text-shadow: 0 6px 60px rgba(5, 14, 18, .55); }
 .hero__foot { justify-content: flex-start; }
+
+/* ── Live scene behind the dark openers ── */
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+.has-scene::before, .has-scene.is-lit::after, .has-scene::after { display: none; }
+.hero.has-scene, .page-hero.has-scene { background-image: none; }
+.page-hero__bg, .page-hero__overlay { display: none; }
+.hero .rain, .page-hero .rain { z-index: 0; }
+.hero__content, .page-hero__content { z-index: 1; }
+.hero__copy h1, .page-hero h1 { text-shadow: 0 4px 50px rgba(5, 14, 18, .6); }
+.hero__copy .lead, .page-hero .lead { text-shadow: 0 1px 20px rgba(5, 14, 18, .7); }
+
+/* ── Proof ticker along the foot of the hero ── */
+.hero__foot { display: block; padding: 0; margin-top: clamp(2rem, 5vh, 4rem); }
+.ticker { overflow: hidden; padding: 1.15rem 0 1.35rem; -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+.ticker__track { display: flex; width: max-content; gap: 0; }
+.ticker__track.is-running { animation: ticker 60s linear infinite; }
+.ticker:hover .ticker__track, .ticker:focus-within .ticker__track { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker li { display: flex; align-items: center; white-space: nowrap; }
+.ticker li::after { content: ""; width: 1px; height: 1.2em; background: var(--amber); transform: rotate(18deg); margin: 0 1.75rem; }
+.ticker a { color: var(--on-dark-soft); font-size: .98rem; transition: color .25s; }
+.ticker a strong { font-family: var(--h-font); font-weight: 500; font-size: 1.15rem; letter-spacing: -.02em; color: #fff; margin-right: .35rem; }
+.ticker a:hover { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .ticker { overflow-x: auto; } }
+
+/* ── Statement that lights up word by word ── */
+.statement { font-family: var(--h-font); font-size: clamp(1.5rem, 2.5vw, 2.35rem); line-height: 1.18; letter-spacing: -.025em; color: #fff !important; max-width: 22ch; max-width: none; }
+.statement span { opacity: .22; transition: opacity .45s ease; }
+.statement span.on { opacity: 1; }
+html:not(.js) .statement span { opacity: 1; }
+.about__grid > div:first-child { position: sticky; top: calc(var(--header-h) + 2rem); }
+@media (max-width: 960px) { .about__grid > div:first-child { position: static; } }
+
+/* ── Pointer companion ── */
+.cursor {
+  position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none;
+  width: 76px; height: 76px; margin: -38px 0 0 -38px; display: grid; place-items: center;
+  color: var(--ink); opacity: 0; transition: opacity .3s;
+}
+.cursor::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--amber); transform: scale(.1); transition: transform .45s var(--ease), opacity .3s; opacity: .9; }
+.cursor svg { position: relative; width: 22px; height: 22px; opacity: 0; transform: scale(.5); transition: opacity .25s, transform .45s var(--ease); }
+.cursor.is-on { opacity: 1; }
+.cursor.is-view::before { transform: scale(1); opacity: 1; }
+.cursor.is-view svg { opacity: 1; transform: none; }
+.btn { transition: color .35s var(--ease), border-color .35s var(--ease), transform .5s var(--ease); }
+@media (hover: hover) and (min-width: 961px) { .svc-row:hover .svc-row__go { opacity: 0; } }

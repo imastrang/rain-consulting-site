@@ -30,148 +30,270 @@ document.addEventListener('DOMContentLoaded', () => {
   const ready = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-ready')));
   (window.__fontsReady || Promise.resolve()).then(ready, ready);
 
-  /* ---- Rain ---- */
-  function Rain(host, density, city) {
+  /* ---- Scene: Pacific Northwest ridgelines at night, a glow on the horizon, rain on still water ---- */
+  const VERT = 'attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  const DROP = `precision highp float;uniform sampler2D t;uniform vec2 c;uniform float r,s;varying vec2 vUv;
+    void main(){vec4 i=texture2D(t,vUv);float d=max(0.,1.-length(c-vUv)/r);d=.5-cos(d*3.14159265)*.5;i.r+=d*s;gl_FragColor=i;}`;
+  const STEP = `precision highp float;uniform sampler2D t;uniform vec2 d;varying vec2 vUv;
+    void main(){vec4 i=texture2D(t,vUv);vec2 dx=vec2(d.x,0.),dy=vec2(0.,d.y);
+    float a=(texture2D(t,vUv-dx).r+texture2D(t,vUv-dy).r+texture2D(t,vUv+dx).r+texture2D(t,vUv+dy).r)*.25;
+    i.g+=(a-i.r)*2.;i.g*=.988;i.r+=i.g;
+    vec2 e=min(vUv,1.-vUv);i.r*=smoothstep(0.,.03,min(e.x,e.y));gl_FragColor=i;}`;
+  const VIEW = `precision highp float;
+    uniform sampler2D uSim;uniform vec2 uRes;uniform float uTime,uHorizon,uGlowX,uSeed,uSim0,uShade,uLift,uFloor;
+    varying vec2 vUv;
+    const vec3 NIGHT=vec3(.043,.106,.133),TIDE=vec3(.055,.2,.265),AMBER=vec3(.98,.64,.3);
+    float h1(float n){return fract(sin(n)*43758.5453);}
+    float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(i),h1(i+1.),f);}
+    float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
+    float f1(float x){return n1(x)*.5+n1(x*2.03+7.)*.25+n1(x*4.01+13.)*.125+n1(x*8.1+3.)*.0625;}
+    float f2(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n2(p);p=p*2.02+vec2(3.1,1.7);a*=.5;}return v;}
+    vec3 scene(vec2 p,float asp){
+      float y=p.y-uHorizon;
+      vec3 col=mix(TIDE*1.1,NIGHT*.7,smoothstep(0.,.55,y));
+      vec2 g=vec2(uGlowX*asp,uHorizon);
+      vec2 d=(p-g)*vec2(.62,1.7);
+      float glow=exp(-dot(d,d)*6.);
+      float halo=exp(-dot(d,d)*1.4);
+      col+=(AMBER*glow*.8+vec3(1.,.5,.22)*halo*.07+vec3(1.,.9,.7)*exp(-dot(d,d)*40.)*.35)*uLift;
+      col+=AMBER*.16*exp(-y*16.)*exp(-pow((p.x-g.x)*.7,2.))*uLift;
+      float fog=f2(vec2(p.x*1.1+uTime*.018,y*4.5-uTime*.008)+uSeed);
+      float cloud=f2(vec2(p.x*.7-uTime*.01,y*2.2)+uSeed*2.+9.);
+      col+=(TIDE*.6+AMBER*halo*.18)*fog*smoothstep(.55,0.,y)*.55;
+      col*=mix(1.,.72,smoothstep(.35,.75,cloud)*smoothstep(.05,.5,y));
+      for(int i=0;i<3;i++){
+        float fi=float(i);
+        float h=(.085-fi*.03)+(.085-fi*.016)*f1(p.x*(1.1+fi*.9)+uSeed*(fi+1.)*3.7+fi*11.);
+        if(i>0){h+=(.011+.007*fi)*abs(fract(p.x*(34.+fi*20.)+n1(p.x*9.)*1.5)-.5)*2.*(.35+n1(p.x*(13.+fi*5.)+fi));}
+        float m=smoothstep(h+.0022,h-.0012,y);
+        vec3 rc=mix(col,NIGHT*(.62-.2*fi),.5+.24*fi)+AMBER*halo*.018*(2.-fi);
+        col=mix(col,rc,m);
+        col+=(TIDE*.6+AMBER*glow*.25)*.16*exp(-max(y,0.)*(28.+fi*18.))*(.6+fog)*(1.-fi*.25);
+      }
+      return col;
+    }
+    void main(){
+      vec2 uv=vUv;float asp=uRes.x/uRes.y;vec2 p=vec2(uv.x*asp,uv.y);vec3 col;
+      if(uv.y>=uHorizon){col=scene(p,asp);}
+      else{
+        float d=(uHorizon-uv.y)/uHorizon;
+        float z=1./max(d,.02);
+        vec2 w=vec2((uv.x-.5)*asp*z,z);
+        float t=uTime;
+        vec2 n=(vec2(n2(w*vec2(7.,24.)+vec2(t*.3,t*.6)),n2(w*vec2(7.,24.)+vec2(5.2-t*.25,1.3+t*.5)))-.5)*.13;
+        if(uSim0>.5){
+          vec2 s=vec2(w.x/8.+.5,(w.y-1.)/8.);
+          if(s.x>0.&&s.x<1.&&s.y>0.&&s.y<1.){
+            float e=1./512.;
+            float hx=texture2D(uSim,s+vec2(e,0.)).r-texture2D(uSim,s-vec2(e,0.)).r;
+            float hz=texture2D(uSim,s+vec2(0.,e)).r-texture2D(uSim,s-vec2(0.,e)).r;
+            n+=vec2(hx,hz)*30.*smoothstep(9.,3.5,z);
+          }
+        }
+        vec2 rp=vec2(p.x+n.x*.06*(.25+d),uHorizon+(uHorizon-uv.y)+n.y*.07*(.04+d));
+        rp.y=max(rp.y,uHorizon+.0006);
+        vec3 refl=scene(rp,asp);
+        col=mix(vec3(.028,.08,.1),refl,mix(.9,.5,d));
+        float gl=exp(-pow((p.x-uGlowX*asp)/(.16+d*.6),2.));
+        col+=AMBER*pow(max(0.,n.y*1.3-abs(n.x)*.2),1.3)*(gl*1.3+.12)*uLift;
+        col+=vec3(.55,.8,.82)*pow(max(0.,-n.y),1.6)*.1;
+        col*=mix(1.,.6,d*d);
+        col+=TIDE*.25*exp(-d*60.);
+      }
+      col*=mix(1.-uShade,1.,smoothstep(0.,.62,uv.x+ (uv.y-.5)*.1));
+      col*=mix(1.-uFloor,1.,smoothstep(0.,.55,uv.y));
+      vec2 v=uv-.5;col*=1.-dot(v,v)*.55;
+      col+=(h2(gl_FragCoord.xy+fract(uTime)*91.)-.5)*.022;
+      gl_FragColor=vec4(col,1.);
+    }`;
+
+  function Scene(host, o) {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'scene';
+    canvas.setAttribute('aria-hidden', 'true');
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+    if (!gl) return false;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+    const prog = fs => {
+      const v = sh(gl.VERTEX_SHADER, VERT), f = sh(gl.FRAGMENT_SHADER, fs); if (!v || !f) return null;
+      const p = gl.createProgram(); gl.attachShader(p, v); gl.attachShader(p, f); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+      const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+      for (let i = 0; i < n; i++) { const name = gl.getActiveUniform(p, i).name; u[name] = gl.getUniformLocation(p, name); }
+      return { p, u };
+    };
+    const view = prog(VIEW); if (!view) return false;
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+    // ripple simulation needs a float render target; without one the water still shimmers
+    const N = 512; let sim = null;
+    (function () {
+      const drop = prog(DROP), step = prog(STEP); if (!drop || !step) return;
+      const tries = [];
+      if (gl.getExtension('OES_texture_float')) tries.push([gl.FLOAT, !!gl.getExtension('OES_texture_float_linear')]);
+      const hf = gl.getExtension('OES_texture_half_float');
+      if (hf) tries.push([hf.HALF_FLOAT_OES, !!gl.getExtension('OES_texture_half_float_linear')]);
+      gl.getExtension('WEBGL_color_buffer_float'); gl.getExtension('EXT_color_buffer_half_float');
+      for (const [type, linear] of tries) {
+        const make = () => {
+          const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+          const f = linear ? gl.LINEAR : gl.NEAREST;
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, f); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, f);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, type, null);
+          const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+          const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+          gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+          return ok ? { t, fb } : null;
+        };
+        const a = make(), b = a && make();
+        if (a && b) { sim = { drop, step, a, b }; break; }
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    })();
+    const pass = (pr, src, dst) => {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fb); gl.viewport(0, 0, N, N);
+      gl.useProgram(pr.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, src.t); gl.uniform1i(pr.u.t, 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+    const swap = () => { const t = sim.a; sim.a = sim.b; sim.b = t; };
+    let w = 1, h = 1, horizon = .6;
+    // a point on screen (0..1, y up) to its place on the water
+    function toWater(sx, sy) {
+      const d = (horizon - sy) / horizon; if (d <= .03) return null;
+      const z = 1 / d, x = (sx - .5) * (w / h) * z;
+      const u = x / 8 + .5, v = (z - 1) / 8;
+      return (u > .01 && u < .99 && v >= 0 && v < .99) ? [u, v] : null;
+    }
+    function addDrop(sx, sy, radius, strength) {
+      if (!sim) return; const c = toWater(sx, sy); if (!c) return;
+      gl.useProgram(sim.drop.p); gl.uniform2f(sim.drop.u.c, c[0], c[1]); gl.uniform1f(sim.drop.u.r, radius); gl.uniform1f(sim.drop.u.s, strength);
+      pass(sim.drop, sim.a, sim.b); swap();
+    }
+    function resize() {
+      const r = host.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, r.width * r.height > 1.6e6 ? 1 : 1.5);
+      w = Math.max(1, Math.round(r.width * dpr)); h = Math.max(1, Math.round(r.height * dpr));
+      canvas.width = w; canvas.height = h;
+      horizon = (r.width < 700 ? o.horizonNarrow : o.horizon);
+      if (!running) render(clock);
+    }
+    let running = false, raf = 0, last = 0, clock = o.seed * 10, acc = 0;
+    function render(t) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h);
+      gl.useProgram(view.p);
+      if (sim) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sim.a.t); gl.uniform1i(view.u.uSim, 0); }
+      gl.uniform2f(view.u.uRes, w, h); gl.uniform1f(view.u.uTime, t); gl.uniform1f(view.u.uHorizon, horizon);
+      gl.uniform1f(view.u.uGlowX, w < h ? .62 : o.glowX); gl.uniform1f(view.u.uSeed, o.seed); gl.uniform1f(view.u.uSim0, sim ? 1 : 0);
+      gl.uniform1f(view.u.uShade, w < h ? 0 : o.shade); gl.uniform1f(view.u.uLift, w < h ? o.lift * .7 : o.lift); gl.uniform1f(view.u.uFloor, w < h ? .62 : .22);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    function frame(now) {
+      const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; clock += dt;
+      if (sim) {
+        acc += dt * o.rain;
+        while (acc > 1) { acc -= 1; const sy = horizon * (1 - Math.pow(Math.random(), 1.6) * .97); addDrop(Math.random(), sy, .007 + Math.random() * .009, .09 + Math.random() * .12); }
+        gl.useProgram(sim.step.p); gl.uniform2f(sim.step.u.d, 1 / N, 1 / N);
+        pass(sim.step, sim.a, sim.b); swap();
+      }
+      render(clock);
+      raf = requestAnimationFrame(frame);
+    }
+    const start = () => { if (running || reduced) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); };
+    const stop = () => { running = false; cancelAnimationFrame(raf); };
+    host.prepend(canvas); host.classList.add('has-scene');
+    new ResizeObserver(resize).observe(host);
+    let seen = false;
+    new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; (seen && !document.hidden) ? start() : stop(); })).observe(host);
+    document.addEventListener('visibilitychange', () => (document.hidden || !seen) ? stop() : start());
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); stop(); host.classList.remove('has-scene'); });
+    // the pointer leaves a wake on the water
+    let lx = -1, ly = -1;
+    host.addEventListener('pointermove', e => {
+      const r = host.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width, sy = 1 - (e.clientY - r.top) / r.height;
+      if (Math.hypot(sx - lx, sy - ly) < .006) return; lx = sx; ly = sy;
+      addDrop(sx, sy, .013, .055);
+    });
+    host.addEventListener('pointerdown', e => {
+      const r = host.getBoundingClientRect();
+      addDrop((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height, .03, .35);
+    });
+    return true;
+  }
+  const hashOf = s => { let x = 0; for (let i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) % 9973; return x / 9973; };
+
+  /* ---- Rain falling in front of the scene ---- */
+  function Rain(host, density) {
     const canvas = document.createElement('canvas');
     canvas.className = 'rain';
     canvas.setAttribute('aria-hidden', 'true');
     host.prepend(canvas);
     const ctx = canvas.getContext('2d');
-    let w = 0, h = 0, dpr = 1, drops = [], rings = [], raf = 0, running = false, last = 0;
+    let w = 0, h = 0, dpr = 1, drops = [], raf = 0, running = false, last = 0, seen = false;
     let wind = 0.12, windTarget = 0.12;
     const LAYERS = [
-      { speed: 520, len: 12, alpha: .10, width: 1 },
-      { speed: 820, len: 22, alpha: .17, width: 1 },
-      { speed: 1250, len: 38, alpha: .26, width: 1.25 }
+      { speed: 520, len: 12, alpha: .09, width: 1 },
+      { speed: 820, len: 22, alpha: .15, width: 1 },
+      { speed: 1250, len: 40, alpha: .24, width: 1.25 }
     ];
-    // city lights out of focus behind the rain, with their reflections on wet pavement
-    const COLORS = [[242,180,92],[255,214,150],[242,180,92],[120,190,200],[255,236,210],[226,96,72],[242,160,70]];
-    const sprites = COLORS.map(c => {
-      const s = document.createElement('canvas'); s.width = s.height = 256;
-      const g = s.getContext('2d'), grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-      const rgb = c.join(',');
-      grd.addColorStop(0, `rgba(${rgb},.5)`); grd.addColorStop(.72, `rgba(${rgb},.46)`);
-      grd.addColorStop(.86, `rgba(${rgb},.62)`); grd.addColorStop(.93, `rgba(${rgb},.3)`); grd.addColorStop(1, `rgba(${rgb},0)`);
-      g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
-      return s;
-    });
-    let lights = [], px = 0, py = 0, pxT = 0, pyT = 0, clock = 0;
-    function seedLights() {
-      let a = 7;
-      const rnd = () => (a = (a * 16807) % 2147483647) / 2147483647;
-      const narrow = w < 700;
-      lights = Array.from({ length: narrow ? 16 : 30 }, () => {
-        const depth = rnd();                       // 0 far, 1 near
-        return {
-          x: narrow ? .04 + rnd() * .96 : .34 + Math.pow(rnd(), .8) * .72,
-          y: -(.03 + rnd() * (narrow ? .26 : .38)) * (1 - depth * .25),
-          r: (narrow ? 10 : 14) + depth * depth * (narrow ? 46 : 92) + rnd() * 10,
-          c: Math.floor(rnd() * COLORS.length),
-          a: .55 - depth * .3 + rnd() * .15,
-          depth, ph: rnd() * 6.28, sp: .3 + rnd() * .9
-        };
-      }).sort((p, q) => p.depth - q.depth);
-    }
-    function drawCity() {
-      const narrow = w < 700, hy = h * (narrow ? .40 : .66);
-      px += (pxT - px) * .04; py += (pyT - py) * .04;
-      ctx.globalCompositeOperation = 'lighter';
-      for (const L of lights) {
-        const x = L.x * w - px * (18 + L.depth * 70), y = hy + L.y * h - py * (8 + L.depth * 26);
-        const al = L.a * (.8 + .2 * Math.sin(clock * L.sp + L.ph));
-        ctx.globalAlpha = al;
-        ctx.drawImage(sprites[L.c], x - L.r, y - L.r, L.r * 2, L.r * 2);
-        // reflection: stretched down the wet street, broken by ripples
-        const ry = hy + (hy - y) * .55 + L.r * .6, rw = L.r * .8, rh = L.r * (3 + L.depth * 2.5);
-        ctx.globalAlpha = al * .3;
-        ctx.drawImage(sprites[L.c], x - rw + Math.sin(clock * 1.3 + L.ph) * 2, ry - rh * .25, rw * 2, rh);
-      }
-      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-      // horizon haze and the dark the headline sits on
-      let g = ctx.createLinearGradient(0, hy - 60, 0, hy + 90);
-      g.addColorStop(0, 'rgba(11,27,34,0)'); g.addColorStop(.5, 'rgba(11,27,34,.34)'); g.addColorStop(1, 'rgba(11,27,34,0)');
-      ctx.fillStyle = g; ctx.fillRect(0, hy - 60, w, 150);
-      if (narrow) { g = ctx.createLinearGradient(0, h * .34, 0, h * .62); g.addColorStop(0, 'rgba(11,27,34,0)'); g.addColorStop(1, 'rgba(11,27,34,.82)'); ctx.fillStyle = g; ctx.fillRect(0, h * .34, w, h * .66); }
-      else { g = ctx.createLinearGradient(0, 0, w * .62, 0); g.addColorStop(0, 'rgba(11,27,34,.9)'); g.addColorStop(.55, 'rgba(11,27,34,.55)'); g.addColorStop(1, 'rgba(11,27,34,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w * .62, h); }
-    }
-    function seed() {
-      if (city) seedLights();
-      const count = Math.min(420, Math.round(w * h / 5200 * density));
-      drops = Array.from({ length: count }, () => {
-        const r = Math.random();
-        return { x: Math.random() * (w + 400) - 200, y: Math.random() * h, l: r < .5 ? 0 : r < .85 ? 1 : 2, j: .75 + Math.random() * .5 };
-      });
-      rings = [];
-    }
     function resize() {
       const r = host.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = r.width; h = r.height;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      seed();
+      const count = Math.min(380, Math.round(w * h / 5600 * density));
+      drops = Array.from({ length: count }, () => {
+        const r = Math.random();
+        return { x: Math.random() * (w + 400) - 200, y: Math.random() * h, l: r < .5 ? 0 : r < .85 ? 1 : 2, j: .75 + Math.random() * .5 };
+      });
       if (!running) draw(0);
     }
     function draw(dt) {
       ctx.clearRect(0, 0, w, h);
-      clock += dt;
-      if (city) drawCity();
       wind += (windTarget - wind) * Math.min(1, dt * 2.5);
       for (let li = 0; li < 3; li++) {
         const L = LAYERS[li];
-        ctx.beginPath();
-        ctx.lineWidth = L.width;
-        ctx.strokeStyle = `rgba(214, 232, 230, ${L.alpha})`;
+        ctx.beginPath(); ctx.lineWidth = L.width; ctx.strokeStyle = `rgba(214, 232, 230, ${L.alpha})`;
         for (const d of drops) {
           if (d.l !== li) continue;
           const v = L.speed * d.j;
           d.y += v * dt; d.x += v * wind * dt;
-          if (d.y > h + 40) {
-            if (li === 2 && rings.length < 26 && Math.random() < .5) rings.push({ x: d.x, y: h - Math.random() * h * .1 - 6, t: 0 });
-            d.y = -40 - Math.random() * 80; d.x = Math.random() * (w + 400) - 200;
-          }
+          if (d.y > h + 40) { d.y = -40 - Math.random() * 80; d.x = Math.random() * (w + 400) - 200; }
           const len = L.len * d.j;
-          ctx.moveTo(d.x, d.y);
-          ctx.lineTo(d.x - len * wind, d.y - len);
+          ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - len * wind, d.y - len);
         }
         ctx.stroke();
       }
-      // where the heavier drops land
-      ctx.lineWidth = 1;
-      for (let i = rings.length - 1; i >= 0; i--) {
-        const r = rings[i]; r.t += dt * 1.6;
-        if (r.t >= 1) { rings.splice(i, 1); continue; }
-        ctx.beginPath();
-        ctx.strokeStyle = `rgba(242, 180, 92, ${(1 - r.t) * .35})`;
-        ctx.ellipse(r.x, r.y, 4 + r.t * 26, 1 + r.t * 6, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
     }
-    function frame(t) {
-      const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
-      draw(dt);
-      raf = requestAnimationFrame(frame);
-    }
-    function start() { if (running || reduced) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
-    function stop() { running = false; cancelAnimationFrame(raf); }
+    function frame(t) { const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; draw(dt); raf = requestAnimationFrame(frame); }
+    const start = () => { if (running || reduced) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); };
+    const stop = () => { running = false; cancelAnimationFrame(raf); };
     new ResizeObserver(resize).observe(host);
-    new IntersectionObserver(es => es.forEach(e => (e.isIntersecting && !document.hidden) ? start() : stop())).observe(host);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (host.getBoundingClientRect().bottom > 0 && host.getBoundingClientRect().top < innerHeight) start(); });
-    // the wind leans toward the pointer
+    new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; (seen && !document.hidden) ? start() : stop(); })).observe(host);
+    document.addEventListener('visibilitychange', () => (document.hidden || !seen) ? stop() : start());
     host.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return;
       const r = host.getBoundingClientRect();
-      windTarget = ((e.clientX - r.left) / r.width - .5) * .9;
-      host.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      host.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      host.classList.add('is-lit');
-      pxT = (e.clientX - r.left) / r.width - .5; pyT = (e.clientY - r.top) / r.height - .5;
+      windTarget = ((e.clientX - r.left) / r.width - .5) * .8;
     });
-    host.addEventListener('pointerleave', () => { windTarget = .12; pxT = pyT = 0; host.classList.remove('is-lit'); });
+    host.addEventListener('pointerleave', () => { windTarget = .12; });
   }
   if ('ResizeObserver' in window && 'IntersectionObserver' in window) {
-    document.querySelectorAll('.hero').forEach(el => Rain(el, 1, true));
-    document.querySelectorAll('.page-hero').forEach(el => Rain(el, .7));
+    document.querySelectorAll('.hero').forEach(el => {
+      try { Scene(el, { horizon: .6, horizonNarrow: .7, glowX: .72, seed: .37, shade: .42, lift: 1, rain: 26 }); } catch (e) {}
+      Rain(el, .8);
+    });
+    document.querySelectorAll('.page-hero').forEach(el => {
+      const k = hashOf(document.title);
+      try { Scene(el, { horizon: .56, horizonNarrow: .66, glowX: .58 + k * .34, seed: 1 + k * 20, shade: .38, lift: .85, rain: 16 }); } catch (e) {}
+      Rain(el, .55);
+    });
     document.querySelectorAll('.cta-band').forEach(el => Rain(el, .45));
   }
 
@@ -362,7 +484,74 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ---- Proof ticker: duplicate the track so it loops without a seam ---- */
+  document.querySelectorAll('.ticker__track').forEach(track => {
+    if (reduced) return;
+    Array.from(track.children).forEach(li => {
+      const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+      track.appendChild(c);
+    });
+    track.classList.add('is-running');
+  });
+
+  /* ---- Statement: words light up as you read down the page ---- */
+  const statements = Array.from(document.querySelectorAll('.statement'));
+  statements.forEach(el => {
+    el.setAttribute('aria-label', el.textContent.trim());
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(wd => `<span aria-hidden="true">${wd}</span>`).join(' ');
+  });
+  if (statements.length && !reduced) {
+    const paint = () => statements.forEach(el => {
+      const r = el.getBoundingClientRect(), vh = window.innerHeight;
+      const p = Math.max(0, Math.min(1, (vh * .86 - r.top) / (r.height + vh * .36)));
+      const words = el.children, n = Math.round(p * words.length);
+      for (let i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
+    });
+    window.addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true });
+    paint();
+  } else statements.forEach(el => Array.from(el.children).forEach(s => s.classList.add('on')));
+
+  /* ---- Pointer companion and buttons that lean toward it (mouse only) ---- */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
+    const cur = document.createElement('div');
+    cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true');
+    cur.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+    document.body.appendChild(cur);
+    let cx = -100, cy = -100, tx = -100, ty = -100, moving = false;
+    const loop = () => {
+      cx += (tx - cx) * .22; cy += (ty - cy) * .22;
+      cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) > .2) requestAnimationFrame(loop); else moving = false;
+    };
+    const VIEW_SEL = '.svc-row, .result, .story-card, .lab-card, .story-next a';
+    window.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      tx = e.clientX; ty = e.clientY;
+      if (cx < -50) { cx = tx; cy = ty; }
+      cur.classList.add('is-on');
+      cur.classList.toggle('is-view', !!(e.target.closest && e.target.closest(VIEW_SEL)));
+      if (!moving) { moving = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => cur.classList.remove('is-on'));
+    window.addEventListener('scroll', () => {
+      if (cx < -50) return;
+      const el = document.elementFromPoint(tx, ty);
+      cur.classList.toggle('is-view', !!(el && el.closest && el.closest(VIEW_SEL)));
+    }, { passive: true });
+    document.querySelectorAll('.btn--lg, .nav-cta .btn').forEach(btn => {
+      btn.addEventListener('pointermove', e => {
+        const r = btn.getBoundingClientRect();
+        btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`;
+      });
+      btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+    });
+  }
+
   /* ---- The time in Portland ---- */
+  document.querySelectorAll('.footer-bottom p:last-child').forEach(p => {
+    if (/Portland/.test(p.textContent) && !p.querySelector('.pdx-time')) p.insertAdjacentHTML('beforeend', ', <span class="pdx-time"></span>');
+  });
   const clocks = document.querySelectorAll('.pdx-time');
   if (clocks.length) {
     const tf = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit' });
