@@ -523,21 +523,6 @@ document.addEventListener('DOMContentLoaded', () => {
     paint();
   } else statements.forEach(el => Array.from(el.children).forEach(s => s.classList.add('on')));
 
-  /* ---- Buttons lean toward the pointer (mouse only) ---- */
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
-    document.querySelectorAll('.btn').forEach(btn => btn.addEventListener('pointerenter', e => {
-      const r = btn.getBoundingClientRect();
-      btn.style.setProperty('--bx', (e.clientX - r.left) + 'px'); btn.style.setProperty('--by', (e.clientY - r.top) + 'px');
-    }));
-    document.querySelectorAll('.btn--lg, .nav-cta .btn').forEach(btn => {
-      btn.addEventListener('pointermove', e => {
-        const r = btn.getBoundingClientRect();
-        btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .1}px, ${(e.clientY - r.top - r.height / 2) * .16}px)`;
-      });
-      btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
-    });
-  }
-
   /* ---- The time in Portland ---- */
   document.querySelectorAll('.footer-bottom p:last-child').forEach(p => {
     if (/Portland/.test(p.textContent) && !p.querySelector('.pdx-time')) p.insertAdjacentHTML('beforeend', ', <span class="pdx-time"></span>');
