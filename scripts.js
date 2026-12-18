@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const VIEW = `precision highp float;
     uniform sampler2D uSim;uniform vec2 uRes;uniform float uTime,uHorizon,uGlowX,uSeed,uSim0,uShade,uLift,uFloor;
     varying vec2 vUv;
-    const vec3 NIGHT=vec3(.043,.106,.133),TIDE=vec3(.055,.2,.265),AMBER=vec3(.98,.64,.3);
+    const vec3 NIGHT=vec3(.048,.102,.098),TIDE=vec3(.055,.2,.265),AMBER=vec3(.98,.64,.3);
     float h1(float n){return fract(sin(n)*43758.5453);}
     float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(i),h1(i+1.),f);}
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
         vec2 rp=vec2(p.x+n.x*.06*(.25+d),uHorizon+(uHorizon-uv.y)+n.y*.07*(.04+d));
         rp.y=max(rp.y,uHorizon+.0006);
         vec3 refl=scene(rp,asp);
-        col=mix(vec3(.028,.08,.1),refl,mix(.9,.5,d));
+        col=mix(vec3(.04,.078,.058),refl,mix(.9,.5,d));
         float gl=exp(-pow((p.x-uGlowX*asp)/(.16+d*.6),2.));
         col+=AMBER*pow(max(0.,n.y*1.3-abs(n.x)*.2),1.3)*(gl*1.05+.05)*uLift;
         col+=vec3(.55,.8,.82)*pow(max(0.,-n.y),1.6)*.1;
