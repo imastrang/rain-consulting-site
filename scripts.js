@@ -526,6 +526,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Contact form: return to whatever address the site is served from
 (function () {
+  var form = document.getElementById('contact-form');
+  if (form) {
+    form.action = 'https://formsubmit.co/' + atob('t92YuwWah12ZAhHZwdmbpRHb1NnbvNmbpFmc'.split('').reverse().join(''));
+  }
   var next = document.querySelector('#contact-form input[name="_next"]');
   if (next && /^https?:/.test(location.protocol)) {
     next.value = location.origin + location.pathname + '?sent=1#contact';
