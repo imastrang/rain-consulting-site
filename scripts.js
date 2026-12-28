@@ -360,10 +360,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if ('ResizeObserver' in window && 'IntersectionObserver' in window) {
     document.querySelectorAll('.hero').forEach(el => {
       const opts = el.dataset.photo
-        ? { photo: el.dataset.photo, water: +(el.dataset.water || .4), fx: +(el.dataset.fx || .5), fy: +(el.dataset.fy || .5), shade: .55, floor: .62, horizon: .4, horizonNarrow: .4, seed: .37, rain: 4 }
+        ? { photo: el.dataset.photo, water: +(el.dataset.water || .4), fx: +(el.dataset.fx || .5), fy: +(el.dataset.fy || .5), shade: .38, floor: .5, horizon: .4, horizonNarrow: .4, seed: .37, rain: 2.5 }
         : { horizon: .6, horizonNarrow: .7, glowX: .72, seed: .37, shade: .42, lift: 1, rain: 5 };
       try { Scene(el, opts); } catch (e) {}
-      Rain(el, el.dataset.photo ? .55 : .8);
+      Rain(el, el.dataset.photo ? .4 : .8);
     });
     document.querySelectorAll('.cta-band').forEach(el => Rain(el, .45));
   }
