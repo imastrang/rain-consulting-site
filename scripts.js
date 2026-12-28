@@ -109,6 +109,46 @@ document.addEventListener('DOMContentLoaded', () => {
       gl_FragColor=vec4(col,1.);
     }`;
 
+  // A real photograph: still water below the shoreline takes the same rain and pointer ripples
+  const PHOTO = `precision highp float;
+    uniform sampler2D uSim,uImg;uniform vec2 uRes;uniform vec4 uMap;uniform float uTime,uHorizon,uSim0,uShade,uFloor,uReady;
+    varying vec2 vUv;
+    float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
+    vec3 img(vec2 s){return texture2D(uImg,uMap.xy+clamp(s,0.,1.)*uMap.zw).rgb;}
+    void main(){
+      vec2 uv=vUv;float asp=uRes.x/uRes.y;vec3 col;
+      if(uv.y>=uHorizon){col=img(uv);}
+      else{
+        float d=(uHorizon-uv.y)/uHorizon;
+        float z=1./max(d,.02);
+        vec2 w=vec2((uv.x-.5)*asp*z,z);
+        float t=uTime;
+        vec2 n=(vec2(n2(w*vec2(7.,24.)+vec2(t*.1,t*.18)),n2(w*vec2(7.,24.)+vec2(5.2-t*.08,1.3+t*.15)))-.5)*.05;
+        if(uSim0>.5){
+          vec2 s=vec2(w.x/8.+.5,(w.y-1.)/8.);
+          if(s.x>0.&&s.x<1.&&s.y>0.&&s.y<1.){
+            float e=1./512.;
+            float hx=texture2D(uSim,s+vec2(e,0.)).r-texture2D(uSim,s-vec2(e,0.)).r;
+            float hz=texture2D(uSim,s+vec2(0.,e)).r-texture2D(uSim,s-vec2(0.,e)).r;
+            n+=vec2(hx,hz)*20.*smoothstep(9.,3.5,z);
+          }
+        }
+        vec2 q=uv+vec2(n.x*.012,n.y*.016)*(.3+d);
+        q.y=min(q.y,uHorizon-.002);
+        col=img(q);
+        col+=vec3(1.,.82,.58)*pow(max(0.,n.y*1.4-abs(n.x)*.2),1.4)*.32;
+        col*=1.-max(0.,-n.y)*.35;
+      }
+      col=mix(vec3(.043,.063,.047),col,uReady);
+      col*=mix(1.-uShade,1.,smoothstep(0.,.7,uv.x+(uv.y-.5)*.1));
+      col*=mix(1.-uFloor,1.,smoothstep(0.,.6,uv.y));
+      vec2 v=uv-.5;col*=1.-dot(v,v)*.5;
+      col+=(h2(gl_FragCoord.xy+fract(uTime)*91.)-.5)*.016;
+      gl_FragColor=vec4(col,1.);
+    }`;
+
   function Scene(host, o) {
     const canvas = document.createElement('canvas');
     canvas.className = 'scene';
@@ -124,7 +164,25 @@ document.addEventListener('DOMContentLoaded', () => {
       for (let i = 0; i < n; i++) { const name = gl.getActiveUniform(p, i).name; u[name] = gl.getUniformLocation(p, name); }
       return { p, u };
     };
-    const view = prog(VIEW); if (!view) return false;
+    const view = prog(o.photo ? PHOTO : VIEW); if (!view) return false;
+    let photo = null;
+    if (o.photo) {
+      photo = { tex: gl.createTexture(), w: 1920, h: 992, ready: 0 };
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, photo.tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([11, 16, 12, 255]));
+      const im = new Image();
+      im.onload = () => {
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, photo.tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        ['TEXTURE_MIN_FILTER', 'TEXTURE_MAG_FILTER'].forEach(k => gl.texParameteri(gl.TEXTURE_2D, gl[k], gl.LINEAR));
+        ['TEXTURE_WRAP_S', 'TEXTURE_WRAP_T'].forEach(k => gl.texParameteri(gl.TEXTURE_2D, gl[k], gl.CLAMP_TO_EDGE));
+        photo.w = im.naturalWidth; photo.h = im.naturalHeight; photo.ready = 1;
+        resize();
+      };
+      im.src = o.photo;
+    }
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -181,6 +239,14 @@ document.addEventListener('DOMContentLoaded', () => {
       w = Math.max(1, Math.round(r.width * dpr)); h = Math.max(1, Math.round(r.height * dpr));
       canvas.width = w; canvas.height = h;
       horizon = (r.width < 700 ? o.horizonNarrow : o.horizon);
+      if (photo) {
+        const A = w / h, I = photo.w / photo.h;
+        const zw = A > I ? [1, I / A] : [A / I, 1];
+        const x0 = Math.min(Math.max(o.fx - zw[0] / 2, 0), 1 - zw[0]);
+        const y0 = Math.min(Math.max(o.fy - zw[1] / 2, 0), 1 - zw[1]);
+        photo.map = [x0, y0, zw[0], zw[1]];
+        horizon = Math.min(.95, Math.max(.05, (o.water - y0) / zw[1]));
+      }
       if (!running) render(clock);
     }
     let running = false, raf = 0, last = 0, clock = o.seed * 10, acc = 0;
@@ -189,6 +255,14 @@ document.addEventListener('DOMContentLoaded', () => {
       gl.useProgram(view.p);
       if (sim) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sim.a.t); gl.uniform1i(view.u.uSim, 0); }
       gl.uniform2f(view.u.uRes, w, h); gl.uniform1f(view.u.uTime, t); gl.uniform1f(view.u.uHorizon, horizon);
+      if (photo) {
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, photo.tex); gl.uniform1i(view.u.uImg, 1);
+        const m = photo.map || [0, 0, 1, 1];
+        gl.uniform4f(view.u.uMap, m[0], m[1], m[2], m[3]); gl.uniform1f(view.u.uReady, photo.ready);
+        gl.uniform1f(view.u.uSim0, sim ? 1 : 0);
+        gl.uniform1f(view.u.uShade, w < h ? .2 : o.shade); gl.uniform1f(view.u.uFloor, w < h ? .7 : o.floor);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return;
+      }
       gl.uniform1f(view.u.uGlowX, w < h ? .62 : o.glowX); gl.uniform1f(view.u.uSeed, o.seed); gl.uniform1f(view.u.uSim0, sim ? 1 : 0);
       gl.uniform1f(view.u.uShade, w < h ? 0 : o.shade); gl.uniform1f(view.u.uLift, w < h ? o.lift * .7 : o.lift); gl.uniform1f(view.u.uFloor, w < h ? .62 : .22);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -285,8 +359,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   if ('ResizeObserver' in window && 'IntersectionObserver' in window) {
     document.querySelectorAll('.hero').forEach(el => {
-      try { Scene(el, { horizon: .6, horizonNarrow: .7, glowX: .72, seed: .37, shade: .42, lift: 1, rain: 5 }); } catch (e) {}
-      Rain(el, .8);
+      const opts = el.dataset.photo
+        ? { photo: el.dataset.photo, water: +(el.dataset.water || .4), fx: +(el.dataset.fx || .5), fy: +(el.dataset.fy || .5), shade: .55, floor: .62, horizon: .4, horizonNarrow: .4, seed: .37, rain: 4 }
+        : { horizon: .6, horizonNarrow: .7, glowX: .72, seed: .37, shade: .42, lift: 1, rain: 5 };
+      try { Scene(el, opts); } catch (e) {}
+      Rain(el, el.dataset.photo ? .55 : .8);
     });
     document.querySelectorAll('.cta-band').forEach(el => Rain(el, .45));
   }
