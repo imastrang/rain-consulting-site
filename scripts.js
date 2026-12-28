@@ -472,7 +472,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const status = document.getElementById('form-status');
     if (status) { status.textContent = '✓ Message sent. We\'ll be in touch soon.'; status.classList.remove('error'); }
     const contactSection = document.getElementById('contact');
-    if (contactSection) setTimeout(() => contactSection.scrollIntoView({ behavior: 'smooth' }), 300);
+    if (contactSection) setTimeout(() => (status || contactSection).scrollIntoView({ behavior: 'smooth', block: status ? 'center' : 'start' }), 300);
     window.history.replaceState({}, '', window.location.pathname);
   }
 
