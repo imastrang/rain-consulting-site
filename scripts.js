@@ -241,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
       horizon = (r.width < 700 ? o.horizonNarrow : o.horizon);
       if (photo) {
         const A = w / h, I = photo.w / photo.h;
-        const zw = A > I ? [1, I / A] : [A / I, 1];
+        const z = o.zoom || 1, zw = (A > I ? [1, I / A] : [A / I, 1]).map(v => v / z);
         const x0 = Math.min(Math.max(o.fx - zw[0] / 2, 0), 1 - zw[0]);
         const y0 = Math.min(Math.max(o.fy - zw[1] / 2, 0), 1 - zw[1]);
         photo.map = [x0, y0, zw[0], zw[1]];
@@ -360,7 +360,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if ('ResizeObserver' in window && 'IntersectionObserver' in window) {
     document.querySelectorAll('.hero').forEach(el => {
       const opts = el.dataset.photo
-        ? { photo: el.dataset.photo, water: +(el.dataset.water || .4), fx: +(el.dataset.fx || .5), fy: +(el.dataset.fy || .5), shade: .38, floor: .5, horizon: .4, horizonNarrow: .4, seed: .37, rain: 2.5 }
+        ? { photo: el.dataset.photo, zoom: +(el.dataset.zoom || 1), water: +(el.dataset.water || .4), fx: +(el.dataset.fx || .5), fy: +(el.dataset.fy || .5), shade: .38, floor: .5, horizon: .4, horizonNarrow: .4, seed: .37, rain: 2.5 }
         : { horizon: .6, horizonNarrow: .7, glowX: .72, seed: .37, shade: .42, lift: 1, rain: 5 };
       try { Scene(el, opts); } catch (e) {}
       Rain(el, el.dataset.photo ? .4 : .8);

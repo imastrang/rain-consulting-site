@@ -973,3 +973,4 @@ html.serif-instrument .brand, html.serif-times .brand { letter-spacing: -.01em; 
 html.serif-instrument .footer-brand .brand, html.serif-times .footer-brand .brand { letter-spacing: -.03em; }
 html.serif-instrument .result strong, html.serif-times .result strong { letter-spacing: -.02em; }
 @media (max-width: 700px) { html.serif-instrument .hero__copy h1 { font-size: clamp(3.6rem, 20vw, 6.2rem); } }
+@media (max-width: 700px) { html.serif-times .hero__copy h1 { font-size: clamp(3.3rem, 15.5vw, 5.6rem); } }
