@@ -17,7 +17,10 @@
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#141e16">
   <script>(function(d){var h=d.documentElement;h.classList.add('js');window.__fontsReady=new Promise(function(r){try{Promise.all([d.fonts.load('400 1em "Tinos"'),d.fonts.load('400 1em "Instrument Sans"')]).then(r,r)}catch(e){r()}setTimeout(r,1200)});setTimeout(function(){h.classList.add('is-ready')},3000)})(document);</script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/photos/photo-1464822759023-fed622ff2c3b-m.webp" as="image" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" href="assets/photos/photo-1464822759023-fed622ff2c3b.webp" as="image" media="(min-width: 600.02px)" fetchpriority="high">
+  <link rel="canonical" href="https://rainconsultingpdx.com/meet-the-team.html" />
+  <link rel="stylesheet" href="styles.css?v=20261228">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 </head>
 <body>
@@ -66,7 +69,7 @@
 
   <!-- Page hero -->
   <section class="page-hero">
-    <div class="page-hero__bg" style="background-image:url('assets/photos/photo-1464822759023-fed622ff2c3b.jpg');"></div>
+    <div class="page-hero__bg" style="--bg: url('assets/photos/photo-1464822759023-fed622ff2c3b.webp'); --bg-m: url('assets/photos/photo-1464822759023-fed622ff2c3b-m.webp');"></div>
     <div class="page-hero__overlay"></div>
     <div class="page-hero__content container">
       <p class="eyebrow">Who We Are</p>
@@ -90,7 +93,7 @@
         <!-- Mario -->
         <div class="team-card">
           <div class="team-card__photo">
-            <img src="assets/team/mario.jpg" alt="Mario Mastrangelo" />
+            <img src="assets/team/mario.webp" width="800" height="800" alt="Mario Mastrangelo" />
           </div>
           <div class="team-card__body">
             <p class="team-card__role">Founder &amp; Principal</p>
@@ -109,7 +112,7 @@
         <!-- Riley -->
         <div class="team-card">
           <div class="team-card__photo">
-            <img src="assets/team/riley.jpg" alt="Riley Sadil" />
+            <img src="assets/team/riley.webp" width="400" height="400" alt="Riley Sadil" />
           </div>
           <div class="team-card__body">
             <p class="team-card__role">Partner</p>
@@ -151,7 +154,7 @@
         <p>A Pacific Northwest consulting firm helping leaders plan well, run well, and deliver real results.</p>
       </div>
       <div class="footer-col">
-        <h4>What We Do</h4>
+        <h3>What We Do</h3>
         <ul>
           <li><a href="ai.html">Artificial Intelligence</a></li>
           <li><a href="supply-chain.html">Supply Chain</a></li>
@@ -162,7 +165,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>About</h4>
+        <h3>About</h3>
         <ul>
           <li><a href="meet-the-team.html">Meet the Team</a></li>
           <li><a href="our-mission.html#our-mission">Our Mission</a></li>
@@ -171,7 +174,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h3>Contact</h3>
         <ul>
           <li><a href="index.html#contact">Get in touch</a></li>
         </ul>
@@ -183,6 +186,6 @@
     </div>
   </div>
 </footer>
-<script src="scripts.js"></script>
+<script src="scripts.js?v=20261228"></script>
 </body>
 </html>

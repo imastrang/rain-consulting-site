@@ -180,6 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ['TEXTURE_WRAP_S', 'TEXTURE_WRAP_T'].forEach(k => gl.texParameteri(gl.TEXTURE_2D, gl[k], gl.CLAMP_TO_EDGE));
         photo.w = im.naturalWidth; photo.h = im.naturalHeight; photo.ready = 1;
         resize();
+        requestAnimationFrame(() => canvas.classList.add('is-live'));
       };
       im.src = o.photo;
     }
@@ -285,7 +286,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let seen = false;
     new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; (seen && !document.hidden) ? start() : stop(); })).observe(host);
     document.addEventListener('visibilitychange', () => (document.hidden || !seen) ? stop() : start());
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); stop(); host.classList.remove('has-scene'); });
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); stop(); host.classList.remove('has-scene'); canvas.classList.remove('is-live'); });
     // the pointer leaves a wake on the water
     let lx = -1, ly = -1;
     host.addEventListener('pointermove', e => {
@@ -360,7 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if ('ResizeObserver' in window && 'IntersectionObserver' in window) {
     document.querySelectorAll('.hero').forEach(el => {
       const opts = el.dataset.photo
-        ? { photo: el.dataset.photo, zoom: +(el.dataset.zoom || 1), water: +(el.dataset.water || .4), fx: +(el.dataset.fx || .5), fy: +(el.dataset.fy || .5), shade: .38, floor: .5, horizon: .4, horizonNarrow: .4, seed: .37, rain: 2.5 }
+        ? { photo: (el.dataset.photoM && window.matchMedia('(max-width: 700px)').matches) ? el.dataset.photoM : el.dataset.photo, zoom: +(el.dataset.zoom || 1), water: +(el.dataset.water || .4), fx: +(el.dataset.fx || .5), fy: +(el.dataset.fy || .5), shade: .38, floor: .5, horizon: .4, horizonNarrow: .4, seed: .37, rain: 2.5 }
         : { horizon: .6, horizonNarrow: .7, glowX: .72, seed: .37, shade: .42, lift: 1, rain: 5 };
       try { Scene(el, opts); } catch (e) {}
       Rain(el, el.dataset.photo ? .4 : .8);
@@ -575,8 +576,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---- Statement: words light up as you read down the page ---- */
   const statements = Array.from(document.querySelectorAll('.statement'));
   statements.forEach(el => {
-    el.setAttribute('aria-label', el.textContent.trim());
-    el.innerHTML = el.textContent.trim().split(/\s+/).map(wd => `<span aria-hidden="true">${wd}</span>`).join(' ');
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(wd => `<span>${wd}</span>`).join(' ');
   });
   if (statements.length && !reduced) {
     const paint = () => statements.forEach(el => {

@@ -23,7 +23,9 @@
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#141e16">
   <script>(function(d){var h=d.documentElement;h.classList.add('js');window.__fontsReady=new Promise(function(r){try{Promise.all([d.fonts.load('400 1em "Tinos"'),d.fonts.load('400 1em "Instrument Sans"')]).then(r,r)}catch(e){r()}setTimeout(r,1200)});setTimeout(function(){h.classList.add('is-ready')},3000)})(document);</script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/photos/hero-rain-lake-m.webp" as="image" media="(max-width: 700px)" fetchpriority="high">
+  <link rel="preload" href="assets/photos/hero-rain-lake.webp" as="image" media="(min-width: 700.02px)" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=20261228">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -94,10 +96,10 @@
 <main id="main">
 
 <!-- HERO -->
-<section class="hero snap-section" aria-label="Introduction" data-photo="assets/photos/hero-rain-lake.jpg" data-zoom="1.15" data-water=".168" data-fx=".55" data-fy=".32" style="background: #0b100c url('assets/photos/hero-rain-lake.jpg') 55% 80% / cover;">
+<section class="hero snap-section" aria-label="Introduction" data-photo="assets/photos/hero-rain-lake.webp" data-photo-m="assets/photos/hero-rain-lake-m.webp" data-zoom="1.15" data-water=".168" data-fx=".55" data-fy=".32">
   <div class="hero__content container">
     <div class="hero__copy">
-      <h1>We make<br>work simple.</h1>
+      <h1><span class="line" style="--i:0"><span>We make</span></span> <span class="line" style="--i:1"><span>work simple.</span></span></h1>
       <p class="lead">Strategy. Operations. Delivery. <br class="br-m">Done right.</p>
       <div class="hero__actions">
         <a class="btn btn--primary btn--lg" href="#contact">Get in touch</a>
@@ -252,7 +254,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             </div>
             <div class="feature-item__body">
-              <h4>Program &amp; portfolio leadership</h4>
+              <h3>Program &amp; portfolio leadership</h3>
               <p>Complex, multi-team initiatives across global organizations.</p>
             </div>
           </div>
@@ -261,7 +263,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             </div>
             <div class="feature-item__body">
-              <h4>Rooted in Portland, Oregon</h4>
+              <h3>Rooted in Portland, Oregon</h3>
               <p>Pacific Northwest based, with reach across industries and time zones.</p>
             </div>
           </div>
@@ -270,7 +272,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
             <div class="feature-item__body">
-              <h4>Accountable to outcomes</h4>
+              <h3>Accountable to outcomes</h3>
               <p>We stay until the work is done and the results are real, not when the contract runs out.</p>
             </div>
           </div>
@@ -362,7 +364,7 @@
         <p>A Pacific Northwest consulting firm helping leaders plan well, run well, and deliver real results.</p>
       </div>
       <div class="footer-col">
-        <h4>What We Do</h4>
+        <h3>What We Do</h3>
         <ul>
           <li><a href="ai.html">Artificial Intelligence</a></li>
           <li><a href="supply-chain.html">Supply Chain</a></li>
@@ -373,7 +375,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>About</h4>
+        <h3>About</h3>
         <ul>
           <li><a href="meet-the-team.html">Meet the Team</a></li>
           <li><a href="our-mission.html#our-mission">Our Mission</a></li>
@@ -382,7 +384,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h3>Contact</h3>
         <ul>
           <li><a href="#contact">Get in touch</a></li>
         </ul>
@@ -395,6 +397,6 @@
   </div>
 </footer>
 
-<script src="scripts.js"></script>
+<script src="scripts.js?v=20261228"></script>
 </body>
 </html>

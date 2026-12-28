@@ -17,7 +17,10 @@
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#141e16">
   <script>(function(d){var h=d.documentElement;h.classList.add('js');window.__fontsReady=new Promise(function(r){try{Promise.all([d.fonts.load('400 1em "Tinos"'),d.fonts.load('400 1em "Instrument Sans"')]).then(r,r)}catch(e){r()}setTimeout(r,1200)});setTimeout(function(){h.classList.add('is-ready')},3000)})(document);</script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/photos/photo-1526772662000-3f88f10405ff-m.webp" as="image" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" href="assets/photos/photo-1526772662000-3f88f10405ff.webp" as="image" media="(min-width: 600.02px)" fetchpriority="high">
+  <link rel="canonical" href="https://rainconsultingpdx.com/our-mission.html" />
+  <link rel="stylesheet" href="styles.css?v=20261228">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 </head>
 <body>
@@ -67,7 +70,7 @@
 
   <!-- Page Hero -->
   <section class="page-hero" aria-label="Our Mission">
-    <div class="page-hero__bg" style="background-image: url('assets/photos/photo-1526772662000-3f88f10405ff.jpg');"></div>
+    <div class="page-hero__bg" style="--bg: url('assets/photos/photo-1526772662000-3f88f10405ff.webp'); --bg-m: url('assets/photos/photo-1526772662000-3f88f10405ff-m.webp');"></div>
     <div class="page-hero__overlay"></div>
     <div class="page-hero__content container">
       <p class="eyebrow" style="color: var(--fern);">About rAIn</p>
@@ -91,7 +94,7 @@
     <div class="container">
       <div class="split">
         <div class="media-wrap">
-          <img src="assets/photos/photo-1497366754035-f200968a6e72.jpg" alt="Modern collaborative workspace" loading="lazy" />
+          <img src="assets/photos/photo-1497366754035-f200968a6e72.webp" width="1600" height="1068" alt="Modern collaborative workspace" loading="lazy" />
         </div>
         <div>
           <p class="eyebrow">The Company</p>
@@ -100,15 +103,15 @@
           <div class="feature-list" style="margin-top: var(--sp-5);">
             <div class="feature-item">
               <div class="feature-item__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
-              <div class="feature-item__body"><h4>Embedded operators</h4><p>We work inside your organization, not from the outside looking in.</p></div>
+              <div class="feature-item__body"><h3>Embedded operators</h3><p>We work inside your organization, not from the outside looking in.</p></div>
             </div>
             <div class="feature-item">
               <div class="feature-item__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
-              <div class="feature-item__body"><h4>AI at the forefront</h4><p>We use AI in our own work every day and help clients get ahead of it too.</p></div>
+              <div class="feature-item__body"><h3>AI at the forefront</h3><p>We use AI in our own work every day and help clients get ahead of it too.</p></div>
             </div>
             <div class="feature-item">
               <div class="feature-item__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-              <div class="feature-item__body"><h4>Accountable to outcomes</h4><p>We stay until the work is done and the results are real, not when the contract runs out.</p></div>
+              <div class="feature-item__body"><h3>Accountable to outcomes</h3><p>We stay until the work is done and the results are real, not when the contract runs out.</p></div>
             </div>
           </div>
         </div>
@@ -121,7 +124,7 @@
     <div class="container">
       <div class="split split--reverse">
         <div class="media-wrap">
-          <img src="assets/photos/photo-1464822759023-fed622ff2c3b.jpg" alt="Pacific Northwest landscape" loading="lazy" />
+          <img src="assets/photos/photo-1464822759023-fed622ff2c3b.webp" width="1600" height="1067" alt="Pacific Northwest landscape" loading="lazy" />
         </div>
         <div>
           <p class="eyebrow">Our Background</p>
@@ -152,7 +155,7 @@
         <p>A Pacific Northwest consulting firm helping leaders plan well, run well, and deliver real results.</p>
       </div>
       <div class="footer-col">
-        <h4>What We Do</h4>
+        <h3>What We Do</h3>
         <ul>
           <li><a href="ai.html">Artificial Intelligence</a></li>
           <li><a href="supply-chain.html">Supply Chain</a></li>
@@ -163,7 +166,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>About</h4>
+        <h3>About</h3>
         <ul>
           <li><a href="meet-the-team.html">Meet the Team</a></li>
           <li><a href="our-mission.html#our-mission">Our Mission</a></li>
@@ -172,7 +175,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h3>Contact</h3>
         <ul>
           <li><a href="index.html#contact">Get in touch</a></li>
         </ul>
@@ -185,6 +188,6 @@
   </div>
 </footer>
 
-<script src="scripts.js"></script>
+<script src="scripts.js?v=20261228"></script>
 </body>
 </html>
