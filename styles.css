@@ -930,3 +930,24 @@ main:has(.story-breadcrumb) > .section--sm { border-top: 0; padding-top: clamp(1
 .results .ticker a:hover, .results .ticker a strong { color: #fff; }
 .results { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
 .ticker__track.is-running { animation-duration: 110s; }
+
+/* ── Contact: left column sits level with the form ── */
+@media (min-width: 961px) {
+  .contact-wrap { align-items: center; }
+  .contact-info { padding-bottom: 1rem; }
+}
+
+/* ── Footer on phones: link columns side by side ── */
+@media (max-width: 700px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.25rem 1.5rem; }
+  .footer-brand, .footer-grid > .footer-col:last-child { grid-column: 1 / -1; }
+  .footer-col li { margin-bottom: .5rem; }
+}
+
+/* ── Lab cards on phones: same content, less height ── */
+@media (max-width: 700px) {
+  .lab-card { min-height: 0; padding: 1.35rem 1.35rem 1.25rem; }
+  .lab-card h3 { margin-top: 1.6rem; font-size: 1.35rem; }
+  .lab-card p:not(.lab-card__cat) { font-size: .94rem; }
+  .lab-card__stat { margin-top: .9rem; padding-top: .8rem; }
+}
