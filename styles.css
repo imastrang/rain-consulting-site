@@ -1001,3 +1001,9 @@ html.serif-instrument .result strong, html.serif-times .result strong { letter-s
 /* Small headings keep their line height as h3 */
 .feature-item :is(h3, h4), .footer-col :is(h3, h4) { line-height: 1.25; }
 .step.is-on .step__num { color: #7d5510; }
+
+/* Contact form after sending */
+.form-sent { text-align: center; padding-block: clamp(3rem, 8vw, 5rem); outline: none; }
+.form-sent svg { width: 44px; height: 44px; margin: 0 auto 1.25rem; color: var(--amber-ink); }
+.form-sent h3 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); margin-bottom: .6rem; }
+.form-sent p { margin-inline: auto; color: var(--ink-soft); }

@@ -469,10 +469,21 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---- Thank-you message after form redirect ---- */
   const params = new URLSearchParams(window.location.search);
   if (params.get('sent') === '1') {
-    const status = document.getElementById('form-status');
-    if (status) { status.textContent = '✓ Message sent. We\'ll be in touch soon.'; status.classList.remove('error'); }
+    // The confirmation takes the form's place, so it is on screen wherever the browser lands
+    const form = document.getElementById('contact-form');
     const contactSection = document.getElementById('contact');
-    if (contactSection) setTimeout(() => (status || contactSection).scrollIntoView({ behavior: 'smooth', block: status ? 'center' : 'start' }), 300);
+    if (form) {
+      const done = document.createElement('div');
+      done.className = 'contact-form form-sent';
+      done.setAttribute('role', 'status');
+      done.tabIndex = -1;
+      done.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><h3>Message sent.</h3><p>Thank you. We\'ll be in touch soon.</p>';
+      form.replaceWith(done);
+      done.focus({ preventScroll: true });
+      const show = () => done.scrollIntoView({ behavior: 'instant', block: 'center' });
+      setTimeout(show, 120);
+      if (document.readyState !== 'complete') window.addEventListener('load', () => setTimeout(show, 60), { once: true });
+    } else if (contactSection) contactSection.scrollIntoView();
     window.history.replaceState({}, '', window.location.pathname);
   }
 
