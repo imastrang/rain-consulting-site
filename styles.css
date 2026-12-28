@@ -951,3 +951,25 @@ main:has(.story-breadcrumb) > .section--sm { border-top: 0; padding-top: clamp(1
   .lab-card p:not(.lab-card__cat) { font-size: .94rem; }
   .lab-card__stat { margin-top: .9rem; padding-top: .8rem; }
 }
+
+/* once the headline has risen, stop clipping it so its soft shadow has no edges */
+html.lines-done .line { overflow: visible; }
+
+/* ── Serif headings (trial): one quiet face for every heading, the logo and the big numbers ── */
+@font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Tinos"; src: url("assets/fonts/tinos-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Tinos"; src: url("assets/fonts/tinos-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+html.serif-instrument { --h-font: "Instrument Serif", "Times New Roman", Times, serif; }
+html.serif-times { --h-font: "Tinos", "Times New Roman", Times, serif; }
+html.serif-instrument :is(h1, h2, h3, h4, .brand, .menu-link, .statement, .result strong, .story-card__stat, .story-headline-stat strong, .story-result-box, .story-next span, .ticker a strong),
+html.serif-times :is(h1, h2, h3, h4, .brand, .menu-link, .statement, .result strong, .story-card__stat, .story-headline-stat strong, .story-result-box, .story-next span, .ticker a strong) {
+  font-weight: 400; letter-spacing: -.01em; font-synthesis: none;
+}
+html.serif-instrument :is(.feature-item h4, .footer-col h4), html.serif-times :is(.feature-item h4, .footer-col h4) { font-weight: 600; letter-spacing: 0; }
+html.serif-instrument .hero__copy h1 { letter-spacing: -.02em; line-height: .9; }
+html.serif-times .hero__copy h1 { letter-spacing: -.035em; line-height: .92; font-size: clamp(3rem, 10vw, 10.2rem); }
+html.serif-instrument .brand, html.serif-times .brand { letter-spacing: -.01em; }
+html.serif-instrument .footer-brand .brand, html.serif-times .footer-brand .brand { letter-spacing: -.03em; }
+html.serif-instrument .result strong, html.serif-times .result strong { letter-spacing: -.02em; }
+@media (max-width: 700px) { html.serif-instrument .hero__copy h1 { font-size: clamp(3.6rem, 20vw, 6.2rem); } }

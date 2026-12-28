@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const parts = h1.innerHTML.split(/<br\s*\/?>/i);
     h1.innerHTML = parts.map((p, i) => `<span class="line" style="--i:${i}"><span>${p.trim()}</span></span>`).join('');
   });
-  const ready = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-ready')));
+  const ready = () => requestAnimationFrame(() => requestAnimationFrame(() => { root.classList.add('is-ready'); setTimeout(() => root.classList.add('lines-done'), 1700); }));
   (window.__fontsReady || Promise.resolve()).then(ready, ready);
 
   /* ---- Scene: Pacific Northwest ridgelines at night, a glow on the horizon, rain on still water ---- */
