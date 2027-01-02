@@ -411,11 +411,64 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---- Dropdown menus ---- */
   const dropdowns = document.querySelectorAll('.menu-dropdown');
+  // The open menu shows each page's own header photo
+  const MENU_PHOTO = {
+    'ai.html': 'photo-1506905925346-21bda4d32df4', 'supply-chain.html': 'photo-1462275646964-a0e3386b89fa',
+    'project-management.html': 'photo-1519681393784-d120267933ba', 'strategy-operations.html': 'photo-1516912481808-3406841bd33c',
+    'technology.html': 'photo-1470770841072-f978cf4d019e', 'footwear-apparel.html': 'photo-1441974231531-c6227db76b6e',
+    'success-stories.html': 'photo-1501854140801-50d01698950b', 'meet-the-team.html': 'photo-1464822759023-fed622ff2c3b',
+    'our-mission.html': 'photo-1526772662000-3f88f10405ff'
+  };
+  const scrim = document.createElement('div');
+  scrim.className = 'menu-scrim';
+  const pageHero = document.querySelector('.page-hero');
+  if (header && dropdowns.length) {
+    const sheet = document.createElement('div');
+    sheet.className = 'menu-sheet';
+    sheet.setAttribute('aria-hidden', 'true');
+    header.appendChild(sheet);
+    header.after(scrim);
+    const label = dropdowns[0].querySelector('.menu-link');
+    const place = () => header.style.setProperty('--menu-x', label.getBoundingClientRect().left + parseFloat(getComputedStyle(label).paddingLeft) + 'px');
+    place();
+    window.addEventListener('resize', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+
+    const all = [];
+    dropdowns.forEach(dd => {
+      const sets = [...dd.querySelectorAll('.dropdown a')].map(a => {
+        const page = (a.getAttribute('href') || '').split('#')[0].replace('/', '');
+        const i = document.createElement('i');
+        sheet.appendChild(i);
+        const s = { a, i, src: MENU_PHOTO[page] };
+        all.push(s);
+        const show = () => all.forEach(o => { o.a.classList.toggle('is-shown', o === s); o.i.classList.toggle('is-shown', o === s); });
+        a.addEventListener('mouseenter', show);
+        a.addEventListener('focus', show);
+        // The open photo becomes the next page's header
+        a.addEventListener('click', () => { if (MOBILE()) return; if (pageHero) pageHero.style.viewTransitionName = 'none'; sheet.style.viewTransitionName = 'page-photo'; });
+        return { show };
+      });
+      dd.showFirst = () => sets[0] && sets[0].show();
+    });
+    // Photos load the first time someone reaches for the menu, not with the page
+    const load = () => { if (!MOBILE()) all.forEach(s => { if (s.src && !s.i.style.backgroundImage) s.i.style.backgroundImage = `url("assets/photos/${s.src}.webp")`; }); };
+    ['mouseenter', 'focusin', 'touchstart'].forEach(ev => menu && menu.addEventListener(ev, load, { passive: true }));
+    window.addEventListener('pageshow', e => { if (e.persisted) { sheet.style.viewTransitionName = ''; dropdowns.forEach(d => setOpen(d, false)); } });
+  }
+  // Only an arriving page shares its header photo; leaving by any other link is a plain fade
+  if (pageHero) window.addEventListener('load', () => setTimeout(() => { pageHero.style.viewTransitionName = 'none'; }, 900));
   const setOpen = (dd, open) => {
     dd.classList.toggle('open', open);
     const c = dd.querySelector('.menu-caret');
     if (c) c.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const list = dd.querySelector('.dropdown');
+    if (open && list) { dd.showFirst && dd.showFirst(); dd.style.setProperty('--open-h', list.scrollHeight + 24 + 'px'); }
+    const any = !MOBILE() && [...dropdowns].some(d => d.classList.contains('open'));
+    if (header) header.classList.toggle('menu-on', any);
+    scrim.classList.toggle('is-on', any);
   };
+  let openTimer = null;
   dropdowns.forEach(dd => {
     const caret = dd.querySelector('.menu-caret');
     if (!caret) return;
@@ -423,13 +476,18 @@ document.addEventListener('DOMContentLoaded', () => {
     dd.addEventListener('mouseenter', () => {
       if (MOBILE()) return;
       clearTimeout(closeTimer);
-      dropdowns.forEach(o => { if (o !== dd) setOpen(o, false); });
-      setOpen(dd, true);
+      clearTimeout(openTimer);
+      if (dd.classList.contains('open')) return;
+      openTimer = setTimeout(() => {
+        setOpen(dd, true);
+        dropdowns.forEach(o => { if (o !== dd) setOpen(o, false); });
+      }, 90);
     });
     dd.addEventListener('mouseleave', () => {
       if (MOBILE()) return;
       clearTimeout(closeTimer);
-      closeTimer = setTimeout(() => setOpen(dd, false), 180);
+      clearTimeout(openTimer);
+      closeTimer = setTimeout(() => setOpen(dd, false), 220);
     });
     // Mobile: tapping the label opens the submenu instead of leaving the page
     const label = dd.querySelector('.menu-link');
@@ -446,25 +504,53 @@ document.addEventListener('DOMContentLoaded', () => {
     dd.addEventListener('keydown', e => { if (e.key === 'Escape') { setOpen(dd, false); caret.focus(); } });
   });
 
-  /* ---- Same-page anchor links ---- */
-  function scrollToHash(hash, instant) {
-    let target = null;
-    try { target = document.querySelector(hash); } catch (e) {}
-    if (!target) return;
-    const top = target.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top, behavior: (instant || reduced) ? 'instant' : 'smooth' });
+  /* ---- Jumps to a section: its content always lands the same distance below the header ---- */
+  const jumpTop = el => {
+    const gap = MOBILE() ? 28 : 44;
+    const bar = header ? header.offsetHeight : 0;
+    const y = el.getBoundingClientRect().top + window.scrollY + parseFloat(getComputedStyle(el).paddingTop) - bar - gap;
+    return Math.max(0, Math.round(Math.min(y, root.scrollHeight - window.innerHeight)));
+  };
+  let stopJump = () => {};
+  function jumpTo(el, instant) {
+    stopJump();
+    const settle = () => { const t = jumpTop(el); if (Math.abs(t - window.scrollY) > 1) window.scrollTo({ top: t, behavior: 'instant' }); };
+    const timers = [], ac = new AbortController();
+    stopJump = () => { timers.forEach(clearTimeout); ac.abort(); };
+    // Anyone who starts scrolling takes over at once
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => window.addEventListener(ev, () => stopJump(), { passive: true, signal: ac.signal }));
+    if (instant || reduced) {
+      // Fonts and photos can still move the page just after it opens, so hold the spot until they are in
+      settle();
+      [60, 200, 450, 900].forEach(t => timers.push(setTimeout(settle, t)));
+      window.addEventListener('load', settle, { signal: ac.signal });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!ac.signal.aborted) settle(); });
+      timers.push(setTimeout(() => stopJump(), 2500));
+    } else {
+      window.scrollTo({ top: jumpTop(el), behavior: 'smooth' });
+      let last = -1;
+      const watch = () => { const y = window.scrollY; if (y === last) { settle(); stopJump(); return; } last = y; timers.push(setTimeout(watch, 120)); };
+      timers.push(setTimeout(watch, 200));
+    }
   }
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
+  const pathOf = p => p.replace(/index\.html$/, '');
+  document.querySelectorAll('a[href*="#"]').forEach(a => {
     a.addEventListener('click', e => {
-      const hash = a.getAttribute('href');
-      if (hash && hash.length > 1 && document.getElementById(hash.slice(1))) {
-        e.preventDefault();
-        scrollToHash(hash, false);
-        history.pushState(null, '', hash);
-      }
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const u = new URL(a.href, location.href);
+      const el = u.hash.length > 1 && document.getElementById(u.hash.slice(1));
+      if (!el || u.origin !== location.origin || pathOf(u.pathname) !== pathOf(location.pathname)) return;
+      if (u.hash === '#main') return;
+      e.preventDefault();
+      dropdowns.forEach(d => setOpen(d, false));
+      if (location.hash !== u.hash) history.pushState(null, '', u.hash);
+      jumpTo(el, false);
     });
   });
-  if (window.location.hash) setTimeout(() => scrollToHash(window.location.hash, true), 50);
+  if (location.hash.length > 1) {
+    const el = document.getElementById(location.hash.slice(1));
+    if (el && location.hash !== '#main' && !(performance.getEntriesByType('navigation')[0] || {}).type?.startsWith('back')) jumpTo(el, true);
+  }
 
   /* ---- Thank-you message after form redirect ---- */
   const params = new URLSearchParams(window.location.search);
@@ -492,6 +578,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const whatWeDo = ['ai.html', 'supply-chain.html', 'project-management.html', 'strategy-operations.html', 'technology.html', 'footwear-apparel.html'];
   const whoWeAre = ['our-mission.html', 'meet-the-team.html'];
   const navLinks = document.querySelectorAll('.menu > li > a.menu-link');
+  document.querySelectorAll('.dropdown a').forEach(a => {
+    if ((a.getAttribute('href') || '').split('#')[0] === currentPage) a.setAttribute('aria-current', 'page');
+  });
   const setActive = fn => navLinks.forEach(l => l.classList.toggle('nav-active', !!fn(l.getAttribute('href') || '')));
   setActive(href => {
     if (href.includes('#services')) return whatWeDo.includes(currentPage);

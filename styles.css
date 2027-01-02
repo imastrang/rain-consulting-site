@@ -1007,3 +1007,76 @@ html.serif-instrument .result strong, html.serif-times .result strong { letter-s
 .form-sent svg { width: 44px; height: 44px; margin: 0 auto 1.25rem; color: var(--amber-ink); }
 .form-sent h3 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); margin-bottom: .6rem; }
 .form-sent p { margin-inline: auto; color: var(--ink-soft); }
+
+/* ── Menu: the header opens onto the photo of the page you point at, toned as it is on that page.
+   Click, and the same photo carries on into that page's header. ── */
+.menu-sheet, .menu-scrim { display: none; }
+@media (min-width: 961px) {
+  .site-header { --menu-h: 372px; --hero-h: max(calc(var(--header-h) + var(--menu-h)), min(64svh, 600px)); }
+  .menu { height: 100%; }
+  .menu-dropdown { position: static; height: 100%; }
+  .menu-sheet {
+    display: block; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: calc(var(--header-h) + var(--menu-h));
+    background: var(--dark); overflow: hidden; opacity: 0; clip-path: inset(0 0 var(--menu-h) 0); pointer-events: none;
+    transition: clip-path .45s var(--ease), opacity .25s ease .12s;
+  }
+  .menu-on .menu-sheet { opacity: 1; clip-path: inset(0); transition: clip-path .6s var(--ease), opacity .25s ease; }
+  .menu-sheet i {
+    position: absolute; top: 0; left: 0; right: 0; height: var(--hero-h); background: center / cover no-repeat;
+    filter: saturate(.6) brightness(.8) contrast(1.06); opacity: 0; transition: opacity .55s ease;
+  }
+  .menu-sheet i.is-shown { opacity: 1; }
+  .menu-sheet::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to left, rgba(11, 16, 12, .62), rgba(11, 16, 12, .5) 45%, rgba(11, 16, 12, .22) 85%); }
+  .menu-scrim { display: block; position: fixed; inset: 0; z-index: 99; background: rgba(8, 12, 9, .4); opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+  .menu-scrim.is-on { opacity: 1; }
+
+  .dropdown {
+    position: absolute; top: var(--header-h); left: 0; right: 0; width: auto; height: var(--menu-h);
+    padding: 1.6rem 2rem 0 var(--menu-x, 56%);
+    background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+    transform: none; opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility .15s;
+  }
+  .dropdown::before { content: none; }
+  .menu-dropdown.open .dropdown { opacity: 1; visibility: visible; transition: opacity .35s ease .1s, visibility 0s; }
+  .dropdown li { width: fit-content; }
+  .dropdown a, .dropdown a:hover, .dropdown a:focus-visible {
+    display: block; width: fit-content; padding: .3rem 0; background: none; border-radius: 0;
+    font-family: var(--h-font); font-size: clamp(1.8rem, 2.4vw, 2.15rem); line-height: 1.2; letter-spacing: -.02em; white-space: nowrap;
+    color: #fff; text-shadow: 0 1px 24px rgba(8, 12, 9, .6); transition: color .25s ease;
+  }
+  .dropdown:hover a:not(.is-shown), .dropdown:focus-within a:not(.is-shown) { color: rgba(255, 255, 255, .64); }
+  .dropdown a[aria-current="page"], .dropdown:hover a[aria-current="page"], .dropdown:focus-within a[aria-current="page"] { color: var(--amber); }
+  .dropdown a:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+}
+.page-hero { view-transition-name: page-photo; }
+::view-transition-group(site-header) { z-index: 2; }
+::view-transition-group(page-photo) { z-index: 1; overflow: clip; animation-duration: .6s; animation-timing-function: cubic-bezier(.2, .7, .1, 1); }
+::view-transition-old(page-photo), ::view-transition-new(page-photo) { animation-duration: .6s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* Phones and tablets: larger type, sections ease open */
+@media (max-width: 960px) {
+  .menu-link { min-height: 80px; font-size: 2.3rem; letter-spacing: -.02em; }
+  .menu-caret { height: 80px; text-align: right; padding-right: 4px; }
+  .dropdown, .menu-dropdown.open .dropdown { display: block; padding: 0; overflow: hidden; }
+  .dropdown { max-height: 0; opacity: 0; visibility: hidden; transition: max-height .45s var(--ease), opacity .3s ease, visibility .45s; }
+  .menu-dropdown.open .dropdown { max-height: var(--open-h, 480px); opacity: 1; visibility: visible; }
+  .dropdown a, .dropdown a:hover { min-height: 48px; font-family: var(--h-font); font-size: 1.35rem; letter-spacing: -.01em; }
+  .dropdown li:last-child { padding-bottom: 1.4rem; }
+  .dropdown a[aria-current="page"] { color: var(--amber); }
+}
+
+/* The topic list in the contact form opens as the same sheet where the browser allows it */
+@supports (appearance: base-select) {
+  .form-group select, .form-group select::picker(select) { appearance: base-select; }
+  .form-group select::picker-icon { display: none; }
+  .form-group select::picker(select) {
+    margin-top: 6px; padding: .7rem 0; border: 0; border-radius: var(--radius-sm);
+    background: #fff; color: var(--ink); box-shadow: 0 20px 50px rgba(8, 12, 9, .2);
+  }
+  .form-group option { padding: .5rem 1.5rem; font-family: var(--h-font); font-size: 1.22rem; line-height: 1.35; background: none; color: var(--ink); }
+  .form-group option::checkmark { display: none; }
+  .form-group select:hover option:not(:hover) { color: var(--ink-xs); }
+  .form-group option:checked { color: var(--amber-ink); }
+  .form-group option:focus-visible { outline: 2px solid var(--amber-ink); outline-offset: -4px; }
+}
